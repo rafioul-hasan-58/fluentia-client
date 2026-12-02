@@ -114,7 +114,13 @@ export function useVocabularies() {
           ? pageOrUpdater(currentPage)
           : pageOrUpdater;
 
-      const params = new URLSearchParams(searchParams ? searchParams.toString() : "");
+      const baseQuery =
+        typeof window !== "undefined"
+          ? window.location.search
+          : searchParams
+          ? searchParams.toString()
+          : "";
+      const params = new URLSearchParams(baseQuery);
       if (newPage > 1) {
         params.set("page", String(newPage));
       } else {
@@ -171,7 +177,7 @@ export function useVocabularies() {
     return () => clearTimeout(handler);
   }, [searchQuery]);
 
-  // Sync state from URL searchParams when searchParams change (e.g. returning from details page or browser back)
+  // Track filter values to reset page to 1 when filters change
   const prevFiltersRef = useRef({
     debouncedSearchQuery,
     selectedPos,
@@ -185,11 +191,30 @@ export function useVocabularies() {
     pageSize,
   });
 
-  // Sync state from URL searchParams when searchParams change (e.g. returning from details page or browser back)
+  // Track the last URL values and any self-initiated replaceState query string
+  // so typing in the search input is never overwritten by in-flight or self-triggered URL updates.
+  const prevUrlParamsRef = useRef({
+    search: initialSearch,
+    partOfSpeech: initialPos as PartOfSpeech | "ALL",
+    status: initialStatus,
+    englishLevel: initialLevel,
+    masteryLevel: initialMastery,
+    sortOrder: initialSort,
+    isFavorite: initialFavoritesOnly,
+    todayOnly: initialTodayOnly,
+    date: initialDate,
+    limit: Number(searchParams?.get("limit")) || 12,
+  });
+  const lastWrittenQueryRef = useRef<string | null>(null);
+
+  // Sync state from URL searchParams only on external navigation (e.g. browser back/forward or link navigation)
   useEffect(() => {
     if (!searchParams) return;
+
+    const currentUrlString = searchParams.toString();
     const urlSearch = searchParams.get("search") || "";
-    const urlPos = (searchParams.get("partOfSpeech") as PartOfSpeech) || "ALL";
+    const urlPos: PartOfSpeech | "ALL" =
+      (searchParams.get("partOfSpeech") as PartOfSpeech | null) || "ALL";
     const urlStatus = searchParams.get("status") || "ALL";
     const urlLevel = searchParams.get("englishLevel") || "ALL";
     const urlMastery = searchParams.get("masteryLevel") || "ALL";
@@ -202,31 +227,67 @@ export function useVocabularies() {
     const urlDate = searchParams.get("date") || null;
     const urlLimit = Number(searchParams.get("limit")) || 12;
 
-    setSearchQuery((prev) => (prev !== urlSearch ? urlSearch : prev));
-    setDebouncedSearchQuery((prev) => (prev !== urlSearch ? urlSearch : prev));
-    setSelectedPos((prev) => (prev !== urlPos ? urlPos : prev));
-    setSelectedStatus((prev) => (prev !== urlStatus ? urlStatus : prev));
-    setSelectedLevel((prev) => (prev !== urlLevel ? urlLevel : prev));
-    setSelectedMastery((prev) => (prev !== urlMastery ? urlMastery : prev));
-    setSelectedSort((prev) => (prev !== urlSort ? urlSort : prev));
-    setFavoritesOnly((prev) => (prev !== urlFavorites ? urlFavorites : prev));
-    setTodayOnly((prev) => (prev !== urlToday ? urlToday : prev));
-    setSelectedDate((prev) => (prev !== urlDate ? urlDate : prev));
-    setPageSize((prev) => (prev !== urlLimit ? urlLimit : prev));
-
-    // Keep prevFilters in sync with URL values to avoid false "filter changed" triggers on back navigation
-    prevFiltersRef.current = {
-      debouncedSearchQuery: urlSearch,
-      selectedPos: urlPos,
-      selectedStatus: urlStatus,
-      selectedLevel: urlLevel,
-      selectedMastery: urlMastery,
-      selectedSort: urlSort,
-      favoritesOnly: urlFavorites,
+    const prevUrl = prevUrlParamsRef.current;
+    prevUrlParamsRef.current = {
+      search: urlSearch,
+      partOfSpeech: urlPos,
+      status: urlStatus,
+      englishLevel: urlLevel,
+      masteryLevel: urlMastery,
+      sortOrder: urlSort,
+      isFavorite: urlFavorites,
       todayOnly: urlToday,
-      selectedDate: urlDate,
-      pageSize: urlLimit,
+      date: urlDate,
+      limit: urlLimit,
     };
+
+    if (lastWrittenQueryRef.current !== null && currentUrlString === lastWrittenQueryRef.current) {
+      lastWrittenQueryRef.current = null;
+      return;
+    }
+    lastWrittenQueryRef.current = null;
+
+    if (urlSearch !== prevUrl.search) {
+      setSearchQuery(urlSearch);
+      setDebouncedSearchQuery(urlSearch);
+      prevFiltersRef.current.debouncedSearchQuery = urlSearch;
+    }
+    if (urlPos !== prevUrl.partOfSpeech) {
+      setSelectedPos(urlPos);
+      prevFiltersRef.current.selectedPos = urlPos;
+    }
+    if (urlStatus !== prevUrl.status) {
+      setSelectedStatus(urlStatus);
+      prevFiltersRef.current.selectedStatus = urlStatus;
+    }
+    if (urlLevel !== prevUrl.englishLevel) {
+      setSelectedLevel(urlLevel);
+      prevFiltersRef.current.selectedLevel = urlLevel;
+    }
+    if (urlMastery !== prevUrl.masteryLevel) {
+      setSelectedMastery(urlMastery);
+      prevFiltersRef.current.selectedMastery = urlMastery;
+    }
+    if (urlSort !== prevUrl.sortOrder) {
+      setSelectedSort(urlSort);
+      prevFiltersRef.current.selectedSort = urlSort;
+    }
+    if (urlFavorites !== prevUrl.isFavorite) {
+      setFavoritesOnly(urlFavorites);
+      prevFiltersRef.current.favoritesOnly = urlFavorites;
+    }
+    if (urlToday !== prevUrl.todayOnly) {
+      setTodayOnly(urlToday);
+      prevFiltersRef.current.todayOnly = urlToday;
+    }
+    if (urlDate !== prevUrl.date) {
+      setSelectedDate(urlDate);
+      prevFiltersRef.current.selectedDate = urlDate;
+    }
+    if (urlLimit !== prevUrl.limit) {
+      setPageSize(urlLimit);
+      prevFiltersRef.current.pageSize = urlLimit;
+    }
   }, [searchParams]);
 
   // Keep browser URL in sync with active filters & reset page to 1 on filter changes atomically
@@ -235,7 +296,7 @@ export function useVocabularies() {
 
     const prev = prevFiltersRef.current;
     const hasFilterChanged =
-      prev.debouncedSearchQuery !== debouncedSearchQuery ||
+      prev.debouncedSearchQuery.trim() !== debouncedSearchQuery.trim() ||
       prev.selectedPos !== selectedPos ||
       prev.selectedStatus !== selectedStatus ||
       prev.selectedLevel !== selectedLevel ||
@@ -302,8 +363,21 @@ export function useVocabularies() {
     const newSearch = params.toString();
 
     if (currentSearch !== newSearch) {
+      lastWrittenQueryRef.current = newSearch;
+      prevUrlParamsRef.current = {
+        search: debouncedSearchQuery.trim(),
+        partOfSpeech: selectedPos,
+        status: selectedStatus,
+        englishLevel: selectedLevel,
+        masteryLevel: selectedMastery,
+        sortOrder: selectedSort,
+        isFavorite: favoritesOnly,
+        todayOnly,
+        date: selectedDate,
+        limit: pageSize,
+      };
       const newUrl = newSearch ? `${pathname}?${newSearch}` : pathname;
-      router.replace(newUrl, { scroll: false });
+      window.history.replaceState(null, "", newUrl);
     }
   }, [
     currentPage,
@@ -318,7 +392,6 @@ export function useVocabularies() {
     todayOnly,
     selectedDate,
     pathname,
-    router,
   ]);
 
   // 3. Fetch vocabulary stats from dedicated endpoint GET /my-vocabularies/stats?month=YYYY-MM
