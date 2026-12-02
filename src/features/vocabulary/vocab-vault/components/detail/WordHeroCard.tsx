@@ -185,19 +185,16 @@ export function WordHeroCard({
           {
             code: "V1",
             label: "Base / Present",
-            banglaLabel: "মূল রূপ",
             value: verbForms.v1,
           },
           {
             code: "V2",
             label: "Past Simple",
-            banglaLabel: "অতীত রূপ",
             value: verbForms.v2,
           },
           {
             code: "V3",
             label: "Past Participle",
-            banglaLabel: "পুরাঘটিত রূপ",
             value: verbForms.v3,
           },
         ];
@@ -207,18 +204,15 @@ export function WordHeroCard({
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
-                Verb Forms (ক্রিয়াপদের রূপ: V1, V2, V3)
-              </span>
-              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">
-                Conjugation
+                Verb Forms
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5">
               {formsList.map((form) => (
                 <div
                   key={form.code}
-                  className="p-2.5 rounded-xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 lg:hover:border-emerald-400 dark:lg:hover:border-emerald-500/50 lg:hover:bg-white dark:lg:hover:bg-slate-800 transition-all flex flex-col justify-between gap-1.5 group shadow-2xs"
+                  className="min-w-0 p-2 sm:p-2.5 rounded-xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 lg:hover:border-emerald-400 dark:lg:hover:border-emerald-500/50 lg:hover:bg-white dark:lg:hover:bg-slate-800 transition-all flex flex-col justify-between gap-1.5 group shadow-2xs"
                 >
                   <div className="flex items-center justify-between gap-1">
                     <span className="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-700/60">
@@ -227,7 +221,7 @@ export function WordHeroCard({
                     <button
                       type="button"
                       onClick={() => playPronunciation(form.value)}
-                      className="p-1 rounded-md text-slate-400 lg:hover:text-emerald-600 dark:lg:hover:text-emerald-300 lg:hover:bg-emerald-50 dark:lg:hover:bg-emerald-950/50 transition-colors cursor-pointer"
+                      className="p-1 rounded-md text-slate-400 lg:hover:text-emerald-600 dark:lg:hover:text-emerald-300 lg:hover:bg-emerald-50 dark:lg:hover:bg-emerald-950/50 transition-colors cursor-pointer shrink-0"
                       title={`Pronounce "${form.value}"`}
                       aria-label={`Pronounce ${form.value}`}
                     >
@@ -235,15 +229,12 @@ export function WordHeroCard({
                     </button>
                   </div>
 
-                  <div>
-                    <p className="text-sm font-bold text-slate-900 dark:text-white capitalize tracking-tight">
+                  <div className="min-w-0">
+                    <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white capitalize tracking-tight break-words">
                       {form.value}
                     </p>
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium block">
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium block leading-tight">
                       {form.label}
-                    </span>
-                    <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium font-bangla block">
-                      {form.banglaLabel}
                     </span>
                   </div>
                 </div>
