@@ -239,74 +239,26 @@ export const VocabStoryFullscreenModal: React.FC<VocabStoryFullscreenModalProps>
         {/* 2. Story Content Presentation */}
         {viewTab === "bangla" && (
           <div className="p-6 sm:p-10 rounded-3xl bg-white dark:bg-[#141226] border border-amber-500/20 shadow-sm space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
-              <div className="flex items-center gap-2">
-                <span className="text-2xl">🇧🇩</span>
-                <div>
-                  <h3 className="font-bold text-slate-900 dark:text-white text-base sm:text-lg">
-                    Bangla-English Mixed Context Story
-                  </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Target words integrated naturally in bilingual flow
-                  </p>
-                </div>
-              </div>
-              <button
-                onClick={() => onCopy(activeStory.id, activeStory.storyBangla, "bangla")}
-                className="text-xs text-amber-600 dark:text-amber-400 font-semibold hover:underline flex items-center gap-1 cursor-pointer"
-              >
-                {copiedState?.id === activeStory.id && copiedState?.type === "bangla" ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-500" />
-                    <span>Copied!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>Copy Text</span>
-                  </>
-                )}
-              </button>
+            <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
+              <h3 className="font-bold text-slate-900 dark:text-white text-base sm:text-lg">
+                Bangla-English Mixed Story
+              </h3>
             </div>
             <div className="text-sm sm:text-base text-slate-800 dark:text-slate-200">
-              {renderHighlightedStory(activeStory.storyBangla, activeStory.usedVocabulary)}
+              {renderHighlightedStory(activeStory.storyBangla, activeStory.usedVocabulary, activeStory.keywordExplanations)}
             </div>
           </div>
         )}
 
         {viewTab === "english" && (
           <div className="p-6 sm:p-10 rounded-3xl bg-white dark:bg-[#141226] border border-indigo-500/20 shadow-sm space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
-              <div className="flex items-center gap-2">
-                <span className="text-2xl">🇬🇧</span>
-                <div>
-                  <h3 className="font-bold text-slate-900 dark:text-white text-base sm:text-lg">
-                    Full English Narrative Prose
-                  </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Idiomatic English storytelling with target keywords
-                  </p>
-                </div>
-              </div>
-              <button
-                onClick={() => onCopy(activeStory.id, activeStory.storyEnglish, "english")}
-                className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold hover:underline flex items-center gap-1 cursor-pointer"
-              >
-                {copiedState?.id === activeStory.id && copiedState?.type === "english" ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-500" />
-                    <span>Copied!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>Copy Text</span>
-                  </>
-                )}
-              </button>
+            <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
+              <h3 className="font-bold text-slate-900 dark:text-white text-base sm:text-lg">
+                Full English Narrative Prose
+              </h3>
             </div>
             <div className="text-sm sm:text-base text-slate-800 dark:text-slate-200">
-              {renderHighlightedStory(activeStory.storyEnglish, activeStory.usedVocabulary)}
+              {renderHighlightedStory(activeStory.storyEnglish, activeStory.usedVocabulary, activeStory.keywordExplanations)}
             </div>
           </div>
         )}
@@ -316,45 +268,25 @@ export const VocabStoryFullscreenModal: React.FC<VocabStoryFullscreenModalProps>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* inset-inline-start: Bangla-English */}
             <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#141226] border border-amber-500/25 space-y-5 shadow-sm">
-              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-                <div className="flex items-center gap-2">
-                  <span className="text-xl">🇧🇩</span>
-                  <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
-                    Bangla-English Mixed
-                  </h3>
-                </div>
-                <button
-                  onClick={() => onCopy(activeStory.id, activeStory.storyBangla, "bangla")}
-                  className="text-xs text-amber-600 dark:text-amber-400 font-semibold hover:underline flex items-center gap-1 cursor-pointer"
-                >
-                  <Copy className="w-3.5 h-3.5" />
-                  <span>Copy</span>
-                </button>
+              <div className="border-b border-slate-100 dark:border-slate-800 pb-3">
+                <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
+                  Bangla-English Mixed Story
+                </h3>
               </div>
               <div className="text-sm sm:text-base text-slate-800 dark:text-slate-200">
-                {renderHighlightedStory(activeStory.storyBangla, activeStory.usedVocabulary)}
+                {renderHighlightedStory(activeStory.storyBangla, activeStory.usedVocabulary, activeStory.keywordExplanations)}
               </div>
             </div>
 
             {/* inset-inline-end: Full English */}
             <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#141226] border border-indigo-500/25 space-y-5 shadow-sm">
-              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-                <div className="flex items-center gap-2">
-                  <span className="text-xl">🇬🇧</span>
-                  <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
-                    Full English Prose
-                  </h3>
-                </div>
-                <button
-                  onClick={() => onCopy(activeStory.id, activeStory.storyEnglish, "english")}
-                  className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold hover:underline flex items-center gap-1 cursor-pointer"
-                >
-                  <Copy className="w-3.5 h-3.5" />
-                  <span>Copy</span>
-                </button>
+              <div className="border-b border-slate-100 dark:border-slate-800 pb-3">
+                <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
+                  Full English Narrative Prose
+                </h3>
               </div>
               <div className="text-sm sm:text-base text-slate-800 dark:text-slate-200">
-                {renderHighlightedStory(activeStory.storyEnglish, activeStory.usedVocabulary)}
+                {renderHighlightedStory(activeStory.storyEnglish, activeStory.usedVocabulary, activeStory.keywordExplanations)}
               </div>
             </div>
           </div>
