@@ -137,6 +137,14 @@ interface StoryKeywordProps {
   explanation?: string;
 }
 
+function isDesktopHoverMode(): boolean {
+  if (typeof window === "undefined") return false;
+  return (
+    window.innerWidth >= 1024 &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches
+  );
+}
+
 function StoryKeyword({ matchedWord, baseKeyword, explanation }: StoryKeywordProps) {
   const triggerRef = useRef<HTMLSpanElement>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -197,14 +205,30 @@ function StoryKeyword({ matchedWord, baseKeyword, explanation }: StoryKeywordPro
       });
   };
 
-  const handleOpen = () => {
+  const handlePointerEnter = (e: React.PointerEvent<HTMLSpanElement>) => {
+    if (e.pointerType !== "mouse" || !isDesktopHoverMode()) return;
     computeCoords();
     setIsOpen(true);
     loadInfoIfNeeded();
   };
 
-  const handleClose = () => {
-    setIsOpen(false);
+  const handlePointerLeave = (e: React.PointerEvent<HTMLSpanElement>) => {
+    if (e.pointerType !== "mouse" || !isDesktopHoverMode()) return;
+    if (isOpen) {
+      setIsOpen(false);
+    }
+  };
+
+  const handleClick = (e: React.MouseEvent<HTMLSpanElement>) => {
+    if (isDesktopHoverMode()) return;
+    e.stopPropagation();
+    if (isOpen) {
+      setIsOpen(false);
+    } else {
+      computeCoords();
+      setIsOpen(true);
+      loadInfoIfNeeded();
+    }
   };
 
   useEffect(() => {
@@ -213,7 +237,7 @@ function StoryKeyword({ matchedWord, baseKeyword, explanation }: StoryKeywordPro
     const handleScrollOrResize = () => {
       computeCoords();
     };
-    const handleOutsideClick = (e: MouseEvent | TouchEvent) => {
+    const handleOutsidePointerDown = (e: PointerEvent) => {
       if (
         triggerRef.current &&
         !triggerRef.current.contains(e.target as Node)
@@ -224,14 +248,12 @@ function StoryKeyword({ matchedWord, baseKeyword, explanation }: StoryKeywordPro
 
     window.addEventListener("scroll", handleScrollOrResize, true);
     window.addEventListener("resize", handleScrollOrResize);
-    document.addEventListener("mousedown", handleOutsideClick);
-    document.addEventListener("touchstart", handleOutsideClick);
+    document.addEventListener("pointerdown", handleOutsidePointerDown);
 
     return () => {
       window.removeEventListener("scroll", handleScrollOrResize, true);
       window.removeEventListener("resize", handleScrollOrResize);
-      document.removeEventListener("mousedown", handleOutsideClick);
-      document.removeEventListener("touchstart", handleOutsideClick);
+      document.removeEventListener("pointerdown", handleOutsidePointerDown);
     };
   }, [isOpen]);
 
@@ -244,20 +266,14 @@ function StoryKeyword({ matchedWord, baseKeyword, explanation }: StoryKeywordPro
     <>
       <span
         ref={triggerRef}
-        tabIndex={0}
-        onMouseEnter={handleOpen}
-        onMouseLeave={handleClose}
-        onFocus={handleOpen}
-        onBlur={handleClose}
-        onClick={(e) => {
-          e.stopPropagation();
-          if (isOpen) {
-            handleClose();
-          } else {
-            handleOpen();
-          }
-        }}
-        className="font-semibold text-slate-900 dark:text-white underline decoration-sky-500/85 dark:decoration-sky-400 decoration-[1.5px] sm:decoration-2 underline-offset-[5px] hover:text-sky-600 dark:hover:text-sky-300 hover:decoration-sky-400 dark:hover:decoration-sky-300 transition-colors cursor-pointer"
+        onPointerEnter={handlePointerEnter}
+        onPointerLeave={handlePointerLeave}
+        onClick={handleClick}
+        className={`font-semibold underline decoration-[1.5px] sm:decoration-2 underline-offset-[5px] transition-colors cursor-pointer select-none sm:select-auto ${
+          isOpen
+            ? "text-sky-600 dark:text-sky-300 decoration-sky-400 dark:decoration-sky-300"
+            : "text-slate-900 dark:text-white decoration-sky-500/85 dark:decoration-sky-400 lg:hover:text-sky-600 dark:lg:hover:text-sky-300 lg:hover:decoration-sky-400 dark:lg:hover:decoration-sky-300"
+        }`}
       >
         {matchedWord}
       </span>
@@ -345,7 +361,7 @@ export function renderHighlightedStory(
 ) {
   if (!text) return null;
 
-  // Kick off background preload once when rendering a story with keywords
+  // Kick off background preload when rendering a story with keywords
   if (typeof window !== "undefined" && keywords && keywords.length > 0) {
     seedCacheFromLocalVault();
     void ensureVaultPreloaded();
