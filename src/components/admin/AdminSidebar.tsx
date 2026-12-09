@@ -120,7 +120,7 @@ export function AdminSidebar() {
     <>
       {/* Mobile Top App Bar for Admin */}
       <header className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-paper/95 dark:bg-[#070510]/95 backdrop-blur-md border-b border-slate-200 dark:border-white/10 z-30 flex items-center justify-between px-4">
-        <Link href="/dashboard/admin" className="flex items-center gap-2.5">
+        <Link href="/" className="flex items-center gap-2.5">
           <div className="relative w-8 h-8">
             <Image
               src="/logo.png"
@@ -171,7 +171,7 @@ export function AdminSidebar() {
       >
         {/* Admin Brand Header */}
         <div className="h-16 lg:h-20 flex items-center justify-between px-5 border-b border-slate-200 dark:border-white/10">
-          <Link href="/dashboard/admin" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 group">
+          <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 group">
             <div className="relative w-10 h-10 group-hover:scale-105 transition-transform duration-200">
               <Image
                 src="/logo.png"

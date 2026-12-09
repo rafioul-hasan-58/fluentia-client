@@ -378,7 +378,7 @@ export function Sidebar({
       {/* Mobile Top App Bar / Header */}
       <header className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-white/95 dark:bg-[#070510]/95 backdrop-blur-md border-b border-slate-200 dark:border-white/10 z-30 flex items-center justify-between px-4 sm:px-6">
         <Link
-          href="/dashboard/user"
+          href="/"
           className="flex items-center gap-2.5 group"
         >
           <div className="relative w-8 h-8 rounded-xl bg-gradient-to-tr from-primary to-purple-500 p-0.5 shadow-xs group-hover:scale-105 transition-transform flex items-center justify-center">
@@ -445,7 +445,7 @@ export function Sidebar({
         {/* Brand Header */}
         <div className="h-16 flex items-center justify-between px-5 border-b border-slate-200 dark:border-white/10">
           <Link
-            href="/dashboard/user"
+            href="/"
             onClick={() => setMobileOpen(false)}
             className="flex items-center gap-3 group"
           >
