@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
+import { Camera, Check, Loader2, X } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -21,19 +22,19 @@ const PRESET_AVATARS = [
 ];
 
 const COUNTRIES = [
-  { code: "BD", name: "Bangladesh", flag: "🇧🇩" },
-  { code: "US", name: "United States", flag: "🇺🇸" },
-  { code: "GB", name: "United Kingdom", flag: "🇬🇧" },
-  { code: "CA", name: "Canada", flag: "🇨🇦" },
-  { code: "AU", name: "Australia", flag: "🇦🇺" },
-  { code: "IN", name: "India", flag: "🇮🇳" },
-  { code: "DE", name: "Germany", flag: "🇩🇪" },
-  { code: "FR", name: "France", flag: "🇫🇷" },
-  { code: "JP", name: "Japan", flag: "🇯🇵" },
-  { code: "SG", name: "Singapore", flag: "🇸🇬" },
-  { code: "AE", name: "United Arab Emirates", flag: "🇦🇪" },
-  { code: "BR", name: "Brazil", flag: "🇧🇷" },
-  { code: "NG", name: "Nigeria", flag: "🇳🇬" },
+  { code: "BD", name: "Bangladesh" },
+  { code: "US", name: "United States" },
+  { code: "GB", name: "United Kingdom" },
+  { code: "CA", name: "Canada" },
+  { code: "AU", name: "Australia" },
+  { code: "IN", name: "India" },
+  { code: "DE", name: "Germany" },
+  { code: "FR", name: "France" },
+  { code: "JP", name: "Japan" },
+  { code: "SG", name: "Singapore" },
+  { code: "AE", name: "United Arab Emirates" },
+  { code: "BR", name: "Brazil" },
+  { code: "NG", name: "Nigeria" },
 ];
 
 const TIMEZONES = [
@@ -295,6 +296,18 @@ export default function SettingsPage() {
       setPhoneNumber(user.phoneNumber || "");
       setCountry(user.country || "Bangladesh");
       setTimezone(user.timezone || "Asia/Dhaka");
+      setNativeLanguage(user.nativeLanguage || user?.profile?.nativeLanguage || "Bengali");
+      const rawGoals = user.learningGoals || user?.profile?.learningGoals;
+      if (Array.isArray(rawGoals)) {
+        setLearningGoals(rawGoals);
+      } else if (typeof rawGoals === "string") {
+        setLearningGoals(rawGoals.split(",").map((s) => s.trim()).filter(Boolean));
+      } else {
+        setLearningGoals(["Speaking", "Grammar", "Business English"]);
+      }
+      setEstimatedCEFR(user.estimatedCEFR || user?.profile?.estimatedCEFR || "B1");
+      setTargetLevel(user.targetLevel || user?.profile?.targetLevel || "B2");
+      setDailyGoalMinutes(Number(user.dailyGoalMinutes || user?.profile?.dailyGoalMinutes) || 15);
       setProfileImage(user.profileImage || user.avatar || "");
       setLevel(user.level || "Intermediate B2");
       setStatusMessage(null);
@@ -370,253 +383,172 @@ export default function SettingsPage() {
   }, [user?.updatedAt]);
 
   return (
-    <div className="space-y-6 sm:space-y-8 max-w-5xl mx-auto pb-12">
+    <div className="space-y-6 max-w-4xl mx-auto pb-12">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-white/10 pb-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary dark:text-purple-300 mb-1">
-            <span>⚙️ Account Settings</span>
-            <span>•</span>
-            <span>Personal Profile</span>
-          </div>
-          <h1 className="font-brand text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-tight">
-            Account & Profile Settings
+          <h1 className="font-brand text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+            Settings
           </h1>
           <p className="text-xs sm:text-sm text-ink-soft mt-1">
-            Manage your personal profile details, fluency goals, and account security preferences.
+            Manage your profile details, security, and learning goals.
           </p>
         </div>
 
-        {/* Action quick links */}
-        <div className="flex items-center gap-2.5">
-          <Link
-            href="/dashboard/user"
-            className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-white/10 text-ink-soft hover:text-ink hover:bg-slate-100 dark:hover:bg-white/5 transition-all shadow-2xs"
-          >
-            ← Back to Dashboard
-          </Link>
-        </div>
+        <Link
+          href="/dashboard/user"
+          className="self-start sm:self-auto px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/10 text-ink-soft hover:text-ink hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
+        >
+          Back to Dashboard
+        </Link>
       </div>
 
       {/* Alert Notifications */}
       {statusMessage && (
         <div
-          className={`p-4 rounded-2xl border transition-all duration-300 flex items-start justify-between gap-3 animate-fadeIn ${
+          className={`px-4 py-3 rounded-xl border flex items-center justify-between gap-3 ${
             statusMessage.type === "success"
-              ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-800 dark:text-emerald-300"
-              : "bg-rose-500/10 border-rose-500/30 text-rose-800 dark:text-rose-300"
+              ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-300"
+              : "bg-rose-500/10 border-rose-500/25 text-rose-700 dark:text-rose-300"
           }`}
         >
-          <div className="flex items-center gap-2.5">
-            <span className="text-lg">
-              {statusMessage.type === "success" ? "✅" : "⚠️"}
-            </span>
-            <p className="text-xs sm:text-sm font-semibold">{statusMessage.text}</p>
-          </div>
+          <p className="text-xs sm:text-sm font-medium">{statusMessage.text}</p>
           <button
             type="button"
             onClick={() => setStatusMessage(null)}
-            className="text-xs opacity-70 hover:opacity-100 font-bold p-1"
+            className="opacity-70 hover:opacity-100 p-1 cursor-pointer"
+            aria-label="Dismiss notification"
           >
-            ✕
+            <X className="w-4 h-4" />
           </button>
         </div>
       )}
 
-      {/* Hero Profile Overview Card */}
-      <div className="p-5 sm:p-7 rounded-3xl bg-gradient-to-r from-purple-600/15 via-primary/10 to-fuchsia-600/15 dark:from-[#0F0C20] dark:via-[#181236] dark:to-[#0F0C20] border border-slate-200 dark:border-white/10 shadow-sm relative overflow-hidden">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
-          <div className="flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-6 text-center sm:text-left">
-            <div className="relative group shrink-0">
-              <Avatar
-                src={profileImage || user?.avatar}
-                fallback={initials}
-                size="lg"
-                className="w-20 h-20 sm:w-24 sm:h-24 min-w-[5rem] min-h-[5rem] sm:min-w-[6rem] sm:min-h-[6rem] max-w-[5rem] max-h-[5rem] sm:max-w-[6rem] sm:max-h-[6rem] aspect-square shrink-0 rounded-2xl ring-4 ring-white dark:ring-white/10 shadow-md text-2xl font-bold"
+      {/* Clean Profile Overview Card */}
+      <div className="p-4 sm:p-6 rounded-2xl bg-paper-card border border-slate-200 dark:border-white/10">
+        <div className="flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-5 text-center sm:text-left">
+          <div className="relative shrink-0">
+            <Avatar
+              src={profileImage || user?.avatar}
+              fallback={initials}
+              size="lg"
+              className="w-16 h-16 sm:w-20 sm:h-20 min-w-[4rem] min-h-[4rem] sm:min-w-[5rem] sm:min-h-[5rem] max-w-[4rem] max-h-[4rem] sm:max-w-[5rem] sm:max-h-[5rem] aspect-square shrink-0 rounded-2xl border border-slate-200 dark:border-white/10 text-xl font-bold"
+            />
+
+            {isUploadingImage && (
+              <div className="absolute inset-0 bg-black/50 rounded-2xl flex items-center justify-center z-20">
+                <Loader2 className="animate-spin h-5 w-5 text-white" />
+              </div>
+            )}
+
+            <label
+              htmlFor="avatar-file-top"
+              className={`absolute -bottom-1 -right-1 p-1.5 bg-primary hover:bg-primary-dark text-white rounded-lg cursor-pointer shadow-sm transition-colors z-20 ${
+                isUploadingImage ? "opacity-50 pointer-events-none" : ""
+              }`}
+              title="Upload profile picture"
+            >
+              <Camera className="w-3.5 h-3.5" />
+              <input
+                id="avatar-file-top"
+                type="file"
+                accept="image/*"
+                onChange={handleImageUpload}
+                disabled={isUploadingImage}
+                className="hidden"
               />
-
-              {/* Uploading Spinner Overlay */}
-              {isUploadingImage && (
-                <div className="absolute inset-0 bg-black/50 rounded-2xl flex items-center justify-center backdrop-blur-2xs z-20">
-                  <svg className="animate-spin h-6 w-6 text-white" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-                  </svg>
-                </div>
-              )}
-
-              <label
-                htmlFor="avatar-file-top"
-                className={`absolute -bottom-1 -right-1 p-1.5 bg-primary hover:bg-primary-dark text-white rounded-lg cursor-pointer shadow-md transition-transform hover:scale-110 active:scale-95 z-20 ${
-                  isUploadingImage ? "opacity-50 pointer-events-none" : ""
-                }`}
-                title="Upload profile picture"
-              >
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                <input
-                  id="avatar-file-top"
-                  type="file"
-                  accept="image/*"
-                  onChange={handleImageUpload}
-                  disabled={isUploadingImage}
-                  className="hidden"
-                />
-              </label>
-            </div>
-
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                <h2 className="text-xl sm:text-2xl font-brand font-bold text-ink">
-                  {firstName || lastName
-                    ? `${firstName} ${lastName}`.trim()
-                    : user?.name || "Learner"}
-                </h2>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-primary/10 text-primary dark:bg-purple-500/20 dark:text-purple-300 border border-primary/20 dark:border-purple-500/30">
-                  {user?.role || "STUDENT"}
-                </span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                  {user?.registrationMethod || (user?.provider === "google" ? "GOOGLE" : "EMAIL")}
-                </span>
-              </div>
-
-              <p className="text-xs sm:text-sm text-ink-soft flex items-center justify-center sm:justify-start gap-2">
-                <span>📧 {user?.email || "user@fluentia.ai"}</span>
-                {phoneNumber && (
-                  <>
-                    <span>•</span>
-                    <span>📞 {phoneNumber}</span>
-                  </>
-                )}
-              </p>
-
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 pt-1 text-[11px] text-ink-soft">
-                <span className="flex items-center gap-1">
-                  <span>📍</span>
-                  <span>{country || "Global"}</span>
-                </span>
-                <span>•</span>
-                <span className="flex items-center gap-1">
-                  <span>🎯</span>
-                  <span className="font-semibold text-ink">{level}</span>
-                </span>
-                <span>•</span>
-                <span className="flex items-center gap-1">
-                  <span>🔥</span>
-                  <span className="font-semibold text-amber-600 dark:text-amber-400">
-                    {user?.streakDays ?? user?.profile?.streakDays ?? 0} Day Streak (Best: {user?.longestStreak ?? user?.profile?.longestStreak ?? user?.streakDays ?? 0}d)
-                  </span>
-                </span>
-                <span>•</span>
-                <span className="flex items-center gap-1 text-slate-400">
-                  <span>Member since:</span>
-                  <span className="font-medium text-ink-soft">{formattedCreatedAt}</span>
-                </span>
-              </div>
-            </div>
+            </label>
           </div>
 
-          {/* User ID Pill */}
-          <div className="flex flex-col items-center md:items-end justify-center gap-1.5 bg-white/60 dark:bg-white/[0.04] p-3 rounded-2xl border border-slate-200 dark:border-white/5 backdrop-blur-xs">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-soft">
-              User Identifier (UID)
-            </span>
-            <div className="flex items-center gap-2">
-              <code className="text-xs font-mono font-semibold text-primary dark:text-purple-300 bg-primary/10 dark:bg-purple-500/10 px-2 py-1 rounded-lg">
-                {user?.id ? `${user.id.slice(0, 10)}...${user.id.slice(-6)}` : "6a96da820a2010ee88950305"}
-              </code>
-              <button
-                type="button"
-                onClick={handleCopyId}
-                className="p-1.5 text-xs text-ink-soft hover:text-ink hover:bg-slate-100 dark:hover:bg-white/10 rounded-lg transition-colors"
-                title="Copy full UID"
-              >
-                {copiedId ? "✓ Copied" : "📋"}
-              </button>
-            </div>
+          <div className="space-y-1 min-w-0 flex-1">
+            <h2 className="text-lg sm:text-xl font-brand font-bold text-ink truncate">
+              {firstName || lastName
+                ? `${firstName} ${lastName}`.trim()
+                : user?.name || "Learner"}
+            </h2>
+            <p className="text-xs sm:text-sm text-ink-soft truncate">
+              {user?.email || "user@fluentia.ai"}
+            </p>
+            <p className="text-xs text-ink-soft pt-0.5">
+              {[country || "Global", level, `Member since ${formattedCreatedAt}`]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
           </div>
         </div>
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex items-center gap-2 border-b border-slate-200 dark:border-white/10 pb-2">
+      <div className="flex items-center gap-1.5 border-b border-slate-200 dark:border-white/10 pb-2 overflow-x-auto">
         <button
           type="button"
           onClick={() => setActiveTab("profile")}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 ${
+          className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
             activeTab === "profile"
-              ? "bg-primary text-white shadow-sm"
+              ? "bg-primary text-white"
               : "text-ink-soft hover:text-ink hover:bg-slate-100 dark:hover:bg-white/5"
           }`}
         >
-          <span>👤</span>
-          <span>Edit Profile</span>
+          Edit Profile
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab("account")}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 ${
+          className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
             activeTab === "account"
-              ? "bg-primary text-white shadow-sm"
+              ? "bg-primary text-white"
               : "text-ink-soft hover:text-ink hover:bg-slate-100 dark:hover:bg-white/5"
           }`}
         >
-          <span>🛡️</span>
-          <span>Account & Security</span>
+          Account & Security
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab("preferences")}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 ${
+          className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
             activeTab === "preferences"
-              ? "bg-primary text-white shadow-sm"
+              ? "bg-primary text-white"
               : "text-ink-soft hover:text-ink hover:bg-slate-100 dark:hover:bg-white/5"
           }`}
         >
-          <span>🎓</span>
-          <span>Fluency & Learning Goals</span>
+          Fluency & Goals
         </button>
       </div>
 
       {/* TAB 1: Edit Profile Form */}
       {activeTab === "profile" && (
         <form onSubmit={handleSave} className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-xl sm:text-2xl">Personal Information</CardTitle>
+          <Card className="rounded-2xl shadow-none dark:shadow-none">
+            <CardHeader className="p-5 sm:p-6">
+              <CardTitle className="text-lg sm:text-xl">Personal Information</CardTitle>
               <CardDescription>
-                Update your name, bio, contact details, and location. These will reflect across your Fluentia dashboard and AI conversations.
+                Update your name, bio, contact details, and location.
               </CardDescription>
             </CardHeader>
 
-            <CardContent className="space-y-6">
+            <CardContent className="p-5 sm:p-6 pt-0 space-y-5">
               {/* Avatar Selector Section */}
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 space-y-3">
-                <Label className="text-xs font-bold text-ink uppercase tracking-wider">
-                  Profile Photo & Avatar
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 space-y-3">
+                <Label className="text-xs font-semibold text-ink">
+                  Profile Photo
                 </Label>
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                  <div className="relative group shrink-0">
+                  <div className="relative shrink-0">
                     <Avatar
                       src={profileImage || user?.avatar}
                       fallback={initials}
                       size="md"
-                      className="w-16 h-16 min-w-[4rem] min-h-[4rem] max-w-[4rem] max-h-[4rem] aspect-square rounded-xl border border-slate-200 dark:border-white/10 shrink-0"
+                      className="w-14 h-14 min-w-[3.5rem] min-h-[3.5rem] max-w-[3.5rem] max-h-[3.5rem] aspect-square rounded-xl border border-slate-200 dark:border-white/10 shrink-0"
                     />
                     {isUploadingImage && (
-                      <div className="absolute inset-0 bg-black/50 rounded-xl flex items-center justify-center backdrop-blur-2xs z-20">
-                        <svg className="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-                        </svg>
+                      <div className="absolute inset-0 bg-black/50 rounded-xl flex items-center justify-center z-20">
+                        <Loader2 className="animate-spin h-4 w-4 text-white" />
                       </div>
                     )}
                   </div>
-                  <div className="flex-1 space-y-2 min-w-0">
+                  <div className="flex-1 space-y-2.5 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <label
                         htmlFor="avatar-file-input"
@@ -624,7 +556,7 @@ export default function SettingsPage() {
                           isUploadingImage ? "opacity-50 pointer-events-none" : ""
                         }`}
                       >
-                        {isUploadingImage ? "⏳ Uploading Image..." : "📁 Choose Image File"}
+                        {isUploadingImage ? "Uploading..." : "Choose Image"}
                         <input
                           id="avatar-file-input"
                           type="file"
@@ -638,24 +570,24 @@ export default function SettingsPage() {
                       <button
                         type="button"
                         onClick={() => setShowUrlInput(!showUrlInput)}
-                        className="px-3 py-1.5 rounded-lg bg-paper-card border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-xs font-semibold text-ink transition-colors"
+                        className="px-3 py-1.5 rounded-lg bg-paper-card border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 text-xs font-semibold text-ink transition-colors cursor-pointer"
                       >
-                        🔗 Image URL
+                        Image URL
                       </button>
 
                       {profileImage && (
                         <button
                           type="button"
                           onClick={() => setProfileImage("")}
-                          className="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                          className="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
                         >
-                          Remove Photo
+                          Remove
                         </button>
                       )}
                     </div>
 
                     {showUrlInput && (
-                      <div className="flex items-center gap-2 pt-1 animate-fadeIn">
+                      <div className="flex items-center gap-2 pt-1">
                         <Input
                           placeholder="https://example.com/avatar.jpg"
                           value={customAvatarUrl}
@@ -679,9 +611,9 @@ export default function SettingsPage() {
                     )}
 
                     {/* Quick Preset Avatars */}
-                    <div className="pt-2">
-                      <p className="text-[11px] text-ink-soft mb-1.5 font-medium">
-                        Or pick a featured avatar:
+                    <div className="pt-1">
+                      <p className="text-[11px] text-ink-soft mb-1.5">
+                        Preset avatars:
                       </p>
                       <div className="flex items-center gap-2 overflow-x-auto pb-1">
                         {PRESET_AVATARS.map((preset, idx) => (
@@ -689,9 +621,9 @@ export default function SettingsPage() {
                             key={idx}
                             type="button"
                             onClick={() => setProfileImage(preset)}
-                            className={`w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] max-w-[2.25rem] max-h-[2.25rem] aspect-square rounded-xl overflow-hidden border-2 transition-all shrink-0 hover:scale-105 ${
+                            className={`w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] max-w-[2.25rem] max-h-[2.25rem] aspect-square rounded-xl overflow-hidden border-2 transition-opacity shrink-0 cursor-pointer ${
                               profileImage === preset
-                                ? "border-primary ring-2 ring-primary/30"
+                                ? "border-primary"
                                 : "border-slate-200 dark:border-white/10 opacity-70 hover:opacity-100"
                             }`}
                           >
@@ -747,7 +679,7 @@ export default function SettingsPage() {
                       Email Address
                     </Label>
                     <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">
-                      ✓ Primary Verified
+                      Verified
                     </span>
                   </div>
                   <Input
@@ -755,11 +687,8 @@ export default function SettingsPage() {
                     type="email"
                     value={user?.email || "user@fluentia.ai"}
                     disabled
-                    className="bg-slate-100 dark:bg-white/[0.03] text-ink-soft cursor-not-allowed border-dashed"
+                    className="bg-slate-100 dark:bg-white/[0.03] text-ink-soft cursor-not-allowed"
                   />
-                  <p className="text-[10px] text-ink-soft">
-                    Email is linked to your authentication provider ({user?.registrationMethod || "EMAIL"}).
-                  </p>
                 </div>
 
                 <div className="space-y-1.5">
@@ -769,13 +698,10 @@ export default function SettingsPage() {
                   <Input
                     id="phoneNumber"
                     type="tel"
-                    placeholder="e.g. +880 1700-000000 or +1 555 019-2834"
+                    placeholder="e.g. +880 1700-000000"
                     value={phoneNumber}
                     onChange={(e) => setPhoneNumber(e.target.value)}
                   />
-                  <p className="text-[10px] text-ink-soft">
-                    Used for optional SMS study streak reminders and 2FA notifications.
-                  </p>
                 </div>
               </div>
 
@@ -786,17 +712,17 @@ export default function SettingsPage() {
                     Bio / Learning Objective
                   </Label>
                   <span className="text-[10px] text-ink-soft">
-                    {bio.length} / 300 characters
+                    {bio.length} / 300
                   </span>
                 </div>
                 <textarea
                   id="bio"
                   rows={3}
                   maxLength={300}
-                  placeholder="Share a short bio or your specific English learning goal (e.g., preparing for IELTS Academic Band 8.0, job interviews, or business presentations)..."
+                  placeholder="Share a short bio or your English learning goal..."
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
-                  className="flex w-full rounded-xl border border-slate-200 dark:border-white/10 bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-soft/60 focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 transition-all shadow-xs resize-y"
+                  className="flex w-full rounded-xl border border-slate-200 dark:border-white/10 bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-soft/60 focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 transition-all resize-y"
                 />
               </div>
 
@@ -810,11 +736,11 @@ export default function SettingsPage() {
                     id="nativeLanguage"
                     value={nativeLanguage}
                     onChange={(e) => setNativeLanguage(e.target.value)}
-                    className="flex h-11 w-full rounded-xl border border-slate-200 dark:border-white/10 bg-paper px-3.5 py-2 text-sm text-ink focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 transition-all shadow-xs cursor-pointer"
+                    className="flex h-11 w-full rounded-xl border border-slate-200 dark:border-white/10 bg-paper px-3.5 py-2 text-sm text-ink focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 transition-all cursor-pointer"
                   >
                     {POPULAR_LANGUAGES.map((lang) => (
                       <option key={lang} value={lang}>
-                        🌐 {lang}
+                        {lang}
                       </option>
                     ))}
                   </select>
@@ -830,9 +756,9 @@ export default function SettingsPage() {
                         key={mins}
                         type="button"
                         onClick={() => setDailyGoalMinutes(mins)}
-                        className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all ${
+                        className={`flex-1 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                           dailyGoalMinutes === mins
-                            ? "bg-primary text-white shadow-xs"
+                            ? "bg-primary text-white"
                             : "bg-paper border border-slate-200 dark:border-white/10 text-ink-soft hover:text-ink hover:bg-slate-100 dark:hover:bg-white/5"
                         }`}
                       >
@@ -856,13 +782,12 @@ export default function SettingsPage() {
                         key={goal}
                         type="button"
                         onClick={() => toggleGoal(goal)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                           isSelected
-                            ? "bg-primary/15 text-primary dark:text-purple-300 border border-primary/30 shadow-2xs scale-[1.02]"
+                            ? "bg-primary/15 text-primary dark:text-purple-300 border border-primary/30"
                             : "bg-paper border border-slate-200 dark:border-white/10 text-ink-soft hover:text-ink hover:bg-slate-100 dark:hover:bg-white/5"
                         }`}
                       >
-                        {isSelected ? "✓ " : "+ "}
                         {goal}
                       </button>
                     );
@@ -880,7 +805,7 @@ export default function SettingsPage() {
                     id="estimatedCEFR"
                     value={estimatedCEFR}
                     onChange={(e) => setEstimatedCEFR(e.target.value)}
-                    className="flex h-11 w-full rounded-xl border border-slate-200 dark:border-white/10 bg-paper px-3.5 py-2 text-sm text-ink focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 transition-all shadow-xs cursor-pointer"
+                    className="flex h-11 w-full rounded-xl border border-slate-200 dark:border-white/10 bg-paper px-3.5 py-2 text-sm text-ink focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 transition-all cursor-pointer"
                   >
                     {CEFR_CHOICES.map((c) => (
                       <option key={c} value={c}>
@@ -898,7 +823,7 @@ export default function SettingsPage() {
                     id="targetLevel"
                     value={targetLevel}
                     onChange={(e) => setTargetLevel(e.target.value)}
-                    className="flex h-11 w-full rounded-xl border border-slate-200 dark:border-white/10 bg-paper px-3.5 py-2 text-sm text-ink focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 transition-all shadow-xs cursor-pointer"
+                    className="flex h-11 w-full rounded-xl border border-slate-200 dark:border-white/10 bg-paper px-3.5 py-2 text-sm text-ink focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 transition-all cursor-pointer"
                   >
                     {CEFR_CHOICES.map((c) => (
                       <option key={c} value={c}>
@@ -919,11 +844,11 @@ export default function SettingsPage() {
                     id="country"
                     value={country}
                     onChange={(e) => setCountry(e.target.value)}
-                    className="flex h-11 w-full rounded-xl border border-slate-200 dark:border-white/10 bg-paper px-3.5 py-2 text-sm text-ink focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 transition-all shadow-xs cursor-pointer"
+                    className="flex h-11 w-full rounded-xl border border-slate-200 dark:border-white/10 bg-paper px-3.5 py-2 text-sm text-ink focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 transition-all cursor-pointer"
                   >
                     {COUNTRIES.map((c) => (
                       <option key={c.code} value={c.name}>
-                        {c.flag} {c.name}
+                        {c.name}
                       </option>
                     ))}
                   </select>
@@ -937,7 +862,7 @@ export default function SettingsPage() {
                     id="timezone"
                     value={timezone}
                     onChange={(e) => setTimezone(e.target.value)}
-                    className="flex h-11 w-full rounded-xl border border-slate-200 dark:border-white/10 bg-paper px-3.5 py-2 text-sm text-ink focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 transition-all shadow-xs cursor-pointer"
+                    className="flex h-11 w-full rounded-xl border border-slate-200 dark:border-white/10 bg-paper px-3.5 py-2 text-sm text-ink focus-visible:outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 transition-all cursor-pointer"
                   >
                     {TIMEZONES.map((tz) => (
                       <option key={tz.value} value={tz.value}>
@@ -951,20 +876,20 @@ export default function SettingsPage() {
           </Card>
 
           {/* Sticky Form Save Footer */}
-          <div className="p-4 rounded-2xl bg-paper-card border border-slate-200 dark:border-white/10 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3 sticky bottom-4 z-20 backdrop-blur-md">
-            <div className="flex items-center gap-2 text-xs text-ink-soft">
+          <div className="p-4 rounded-2xl bg-paper-card border border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 sticky bottom-4 z-20">
+            <div className="text-xs text-ink-soft">
               {isDirty ? (
-                <span className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-semibold animate-pulse">
-                  <span>●</span> You have unsaved changes
+                <span className="text-amber-600 dark:text-amber-400 font-semibold">
+                  Unsaved changes
                 </span>
               ) : (
-                <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
-                  <span>✓</span> Profile information is up to date
+                <span className="text-emerald-600 dark:text-emerald-400 font-medium">
+                  All changes saved
                 </span>
               )}
             </div>
 
-            <div className="flex items-center gap-3 w-full sm:w-auto">
+            <div className="flex items-center gap-2.5 w-full sm:w-auto">
               <Button
                 type="button"
                 variant="outline"
@@ -972,21 +897,17 @@ export default function SettingsPage() {
                 disabled={!isDirty || isSaving}
                 className="w-full sm:w-auto text-xs"
               >
-                Discard Changes
+                Discard
               </Button>
 
               <Button
                 type="submit"
-                variant="gradient"
                 disabled={!isDirty || isSaving}
-                className="w-full sm:w-auto text-xs min-w-[140px]"
+                className="w-full sm:w-auto text-xs min-w-[130px]"
               >
                 {isSaving ? (
                   <span className="flex items-center gap-2">
-                    <svg className="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-                    </svg>
+                    <Loader2 className="animate-spin h-4 w-4 text-white" />
                     Saving...
                   </span>
                 ) : (
@@ -1001,59 +922,51 @@ export default function SettingsPage() {
       {/* TAB 2: Account & Security */}
       {activeTab === "account" && (
         <div className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-xl sm:text-2xl">Account Details & Security</CardTitle>
+          <Card className="rounded-2xl shadow-none dark:shadow-none">
+            <CardHeader className="p-5 sm:p-6">
+              <CardTitle className="text-lg sm:text-xl">Account Details & Security</CardTitle>
               <CardDescription>
-                System identifiers, role permissions, registration source, and timestamp records.
+                Account identifiers, registration method, and security status.
               </CardDescription>
             </CardHeader>
 
-            <CardContent className="space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-ink-soft tracking-wider">
+            <CardContent className="p-5 sm:p-6 pt-0 space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 space-y-1">
+                  <span className="text-[11px] uppercase font-semibold text-ink-soft tracking-wider">
                     Account Role
                   </span>
-                  <div className="flex items-center gap-2 pt-1">
-                    <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-primary/10 text-primary dark:bg-purple-500/20 dark:text-purple-300 border border-primary/20">
-                      {user?.role || "USER"}
-                    </span>
-                    <span className="text-xs text-ink-soft">Standard Student</span>
-                  </div>
+                  <p className="text-xs font-bold text-ink pt-1">
+                    {user?.role || "USER"}
+                  </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-ink-soft tracking-wider">
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 space-y-1">
+                  <span className="text-[11px] uppercase font-semibold text-ink-soft tracking-wider">
                     Registration Method
                   </span>
-                  <div className="flex items-center gap-2 pt-1">
-                    <span className="text-base">
-                      {user?.registrationMethod === "GOOGLE" || user?.provider === "google" ? "🌐" : "✉️"}
-                    </span>
-                    <span className="text-xs font-bold text-ink">
-                      {user?.registrationMethod || (user?.provider === "google" ? "GOOGLE OAUTH" : "EMAIL PASSWORD")}
-                    </span>
-                  </div>
+                  <p className="text-xs font-bold text-ink pt-1">
+                    {user?.registrationMethod || (user?.provider === "google" ? "GOOGLE OAUTH" : "EMAIL PASSWORD")}
+                  </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-ink-soft tracking-wider">
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 space-y-1">
+                  <span className="text-[11px] uppercase font-semibold text-ink-soft tracking-wider">
                     Registration Date
                   </span>
                   <p className="text-xs font-semibold text-ink pt-1">{formattedCreatedAt}</p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-ink-soft tracking-wider">
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 space-y-1">
+                  <span className="text-[11px] uppercase font-semibold text-ink-soft tracking-wider">
                     Last Profile Update
                   </span>
                   <p className="text-xs font-semibold text-ink pt-1">{formattedUpdatedAt}</p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 space-y-1 sm:col-span-2">
-                  <span className="text-[10px] uppercase font-bold text-ink-soft tracking-wider">
-                    Database Unique ID
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 space-y-1 sm:col-span-2">
+                  <span className="text-[11px] uppercase font-semibold text-ink-soft tracking-wider">
+                    User ID
                   </span>
                   <div className="flex items-center justify-between gap-2 pt-1">
                     <code className="text-xs font-mono text-ink-soft bg-paper px-2 py-1 rounded-md border border-slate-200 dark:border-white/10 truncate">
@@ -1062,28 +975,30 @@ export default function SettingsPage() {
                     <button
                       type="button"
                       onClick={handleCopyId}
-                      className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-paper border border-slate-200 dark:border-white/10 text-ink-soft hover:text-ink transition-colors shrink-0"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg bg-paper border border-slate-200 dark:border-white/10 text-ink-soft hover:text-ink transition-colors shrink-0 cursor-pointer"
                     >
-                      {copiedId ? "✓ Copied" : "Copy"}
+                      {copiedId ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-500" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <span>Copy</span>
+                      )}
                     </button>
                   </div>
                 </div>
               </div>
 
-              {/* Connected Accounts & Security Actions */}
-              <div className="pt-4 border-t border-slate-200 dark:border-white/10 space-y-3">
-                <h4 className="text-sm font-bold text-ink">Connected Services & Security</h4>
-                <div className="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 dark:border-white/10 bg-paper">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/10 flex items-center justify-center text-lg">
-                      🔒
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold text-ink">Two-Factor Authentication (2FA)</p>
-                      <p className="text-[11px] text-ink-soft">Enhance your Fluentia learning account security</p>
-                    </div>
+              <div className="pt-4 border-t border-slate-200 dark:border-white/10">
+                <div className="flex items-center justify-between p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-paper">
+                  <div>
+                    <p className="text-xs font-bold text-ink">Two-Factor Authentication (2FA)</p>
+                    <p className="text-[11px] text-ink-soft mt-0.5">
+                      Account security protection
+                    </p>
                   </div>
-                  <span className="text-[11px] font-semibold text-primary dark:text-purple-300 bg-primary/10 px-2.5 py-1 rounded-lg">
+                  <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg">
                     Active
                   </span>
                 </div>
@@ -1096,15 +1011,15 @@ export default function SettingsPage() {
       {/* TAB 3: Fluency & Learning Goals */}
       {activeTab === "preferences" && (
         <div className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-xl sm:text-2xl">CEFR Fluency Target & Goals</CardTitle>
+          <Card className="rounded-2xl shadow-none dark:shadow-none">
+            <CardHeader className="p-5 sm:p-6">
+              <CardTitle className="text-lg sm:text-xl">CEFR Fluency Target & Goals</CardTitle>
               <CardDescription>
-                Customize your target English level, estimated starting proficiency, and focus areas. Fluentia AI will adapt vocabulary complexity, grammar exercises, and conversational responses to your chosen goal.
+                Customize your target English level, focus areas, and daily study target.
               </CardDescription>
             </CardHeader>
 
-            <CardContent className="space-y-6">
+            <CardContent className="p-5 sm:p-6 pt-0 space-y-6">
               {/* Fluency Cards */}
               <div className="space-y-2">
                 <Label className="text-xs font-semibold text-ink">
@@ -1129,16 +1044,18 @@ export default function SettingsPage() {
                             dailyGoalMinutes,
                           });
                         }}
-                        className={`p-4 rounded-2xl border cursor-pointer transition-all duration-200 ${
+                        className={`p-4 rounded-xl border cursor-pointer transition-colors ${
                           isSelected
-                            ? "border-primary bg-primary/10 dark:bg-purple-500/10 shadow-sm ring-1 ring-primary/30"
-                            : "border-slate-200 dark:border-white/10 hover:border-primary/50 bg-paper-card"
+                            ? "border-primary bg-primary/10 dark:bg-purple-500/10"
+                            : "border-slate-200 dark:border-white/10 hover:border-primary/40 bg-paper-card"
                         }`}
                       >
-                        <div className="flex items-center justify-between mb-1.5">
+                        <div className="flex items-center justify-between mb-1">
                           <span className="text-xs font-bold text-ink">{fl.label}</span>
                           {isSelected && (
-                            <span className="w-2.5 h-2.5 rounded-full bg-primary dark:bg-purple-400" />
+                            <span className="text-[11px] font-semibold text-primary dark:text-purple-300">
+                              Selected
+                            </span>
                           )}
                         </div>
                         <p className="text-[11px] text-ink-soft leading-relaxed">{fl.desc}</p>
@@ -1173,13 +1090,12 @@ export default function SettingsPage() {
                             dailyGoalMinutes,
                           });
                         }}
-                        className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
+                        className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                           isSelected
-                            ? "bg-primary text-white shadow-xs"
+                            ? "bg-primary text-white"
                             : "bg-paper border border-slate-200 dark:border-white/10 text-ink-soft hover:text-ink hover:bg-slate-100 dark:hover:bg-white/5"
                         }`}
                       >
-                        {isSelected ? "✓ " : "+ "}
                         {goal}
                       </button>
                     );
@@ -1193,8 +1109,8 @@ export default function SettingsPage() {
                   <Label className="text-xs font-semibold text-ink">
                     Daily AI Practice Target
                   </Label>
-                  <span className="text-xs font-bold text-primary dark:text-purple-300">
-                    ⏱️ {dailyGoalMinutes} Minutes / Day
+                  <span className="text-xs font-semibold text-primary dark:text-purple-300">
+                    {dailyGoalMinutes} mins / day
                   </span>
                 </div>
                 <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
@@ -1212,9 +1128,9 @@ export default function SettingsPage() {
                           estimatedCEFR,
                         });
                       }}
-                      className={`py-2.5 rounded-xl text-xs font-bold transition-all ${
+                      className={`py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                         dailyGoalMinutes === mins
-                          ? "bg-primary text-white shadow-xs"
+                          ? "bg-primary text-white"
                           : "bg-paper border border-slate-200 dark:border-white/10 text-ink-soft hover:text-ink hover:bg-slate-100 dark:hover:bg-white/5"
                       }`}
                     >
