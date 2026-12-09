@@ -136,73 +136,80 @@ export default function DashboardPage() {
   });
 
   return (
-    <div className="space-y-6 sm:space-y-8 text-ink pb-12 animate-fadeIn">
+    <div className="space-y-5 sm:space-y-7 text-ink pb-10 sm:pb-12 animate-fadeIn">
       {/* Welcome & Placement Banner */}
-      <div className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-purple-600/15 via-primary/10 to-fuchsia-600/15 dark:from-[#0F0C20] dark:via-[#181236] dark:to-[#0F0C20] border border-slate-200 dark:border-white/10 shadow-sm dark:shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 sm:w-96 h-64 sm:h-96 bg-primary/10 dark:bg-primary/20 rounded-full blur-3xl -z-0" />
+      <div className="p-4 sm:p-7 lg:p-8 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-purple-600/15 via-primary/10 to-fuchsia-600/15 dark:from-[#0F0C20] dark:via-[#181236] dark:to-[#0F0C20] border border-slate-200 dark:border-white/10 shadow-sm dark:shadow-2xl relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-56 sm:w-96 h-56 sm:h-96 bg-primary/10 dark:bg-primary/20 rounded-full blur-3xl -z-0 pointer-events-none" />
 
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 lg:gap-6">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 dark:bg-purple-500/20 border border-primary/20 dark:border-purple-500/30 text-primary dark:text-purple-300 text-xs font-semibold">
-              <Flame className="w-3.5 h-3.5 text-amber-500 fill-amber-500 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 dark:bg-purple-500/20 border border-primary/20 dark:border-purple-500/30 text-primary dark:text-purple-300 text-[11px] sm:text-xs font-semibold">
+              <Flame className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
               <span>
                 {(user?.streakDays ?? user?.profile?.streakDays ?? 0) > 0
-                  ? `Day ${user?.streakDays ?? user?.profile?.streakDays} Streak: Active Fluency Routine`
-                  : "Daily Study Streak: Start Your Fluency Routine"}
+                  ? `Day ${user?.streakDays ?? user?.profile?.streakDays} Streak · Active Routine`
+                  : "Start Your Daily Fluency Routine"}
               </span>
             </div>
 
-            <h1 className="font-brand text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-tight">
-              Welcome back, {user?.firstName || user?.name || "Learner"}! 👋
+            <h1 className="font-brand text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-tight leading-tight">
+              Welcome back, {user?.firstName || user?.name || "Learner"}!
             </h1>
 
             <p className="text-xs sm:text-sm lg:text-base text-ink-soft leading-relaxed">
-              Your AI curriculum is actively calibrated to{" "}
+              Your AI curriculum is calibrated to{" "}
               <strong className="text-ink font-semibold">
                 CEFR {userCEFR} ({cefrInfo.label})
               </strong>
-              . Complete diagnostic assessments to adjust your AI tutor’s speaking tempo and vocabulary difficulty.
+              . Take diagnostic tests to fine-tune your AI tutor’s speaking pace and vocabulary difficulty.
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-3">
+            <div className="pt-1.5 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3">
               <Link
                 href="/level-test/general"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 via-primary to-fuchsia-600 hover:from-purple-500 hover:via-primary-dark hover:to-fuchsia-500 text-white text-xs sm:text-sm font-bold transition-all shadow-md shadow-purple-500/25 hover:shadow-lg hover:shadow-purple-500/40 dark:shadow-[0_0_20px_rgba(124,58,237,0.5)] hover:scale-[1.02] active:scale-95 text-center"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 via-primary to-fuchsia-600 lg:hover:from-purple-500 lg:hover:via-primary-dark lg:hover:to-fuchsia-500 text-white text-xs sm:text-sm font-bold transition-all shadow-md shadow-purple-500/25 active:scale-[0.98] text-center"
               >
-                <RotateCcw className="w-4 h-4" />
+                <RotateCcw className="w-4 h-4 shrink-0" />
                 <span>Take Level Diagnostic</span>
               </Link>
 
-              <Link
-                href="/dashboard/user/chat"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white dark:bg-white/10 dark:text-white hover:bg-slate-800 dark:hover:bg-white/15 text-xs sm:text-sm font-semibold border border-slate-200/20 dark:border-white/10 transition-all hover:scale-[1.02] active:scale-95 text-center"
-              >
-                <Sparkles className="w-4 h-4 text-purple-400" />
-                <span>AI Conversation</span>
-              </Link>
+              <div className="grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-3">
+                <Link
+                  href="/dashboard/user/chat"
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-2.5 rounded-xl bg-slate-900 text-white dark:bg-white/10 dark:text-white lg:hover:bg-slate-800 dark:lg:hover:bg-white/15 text-xs sm:text-sm font-semibold border border-slate-200/20 dark:border-white/10 transition-all active:scale-[0.98] text-center"
+                >
+                  <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-purple-400 shrink-0" />
+                  <span className="truncate">AI Chat</span>
+                </Link>
 
-              <Link
-                href="/dashboard/user/level-test"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-white/5 hover:bg-slate-50 dark:hover:bg-white/10 text-ink text-xs sm:text-sm font-semibold border border-slate-200 dark:border-white/10 transition-all text-center"
-              >
-                <BookOpen className="w-4 h-4 text-ink-soft" />
-                <span>Assessment Options</span>
-              </Link>
+                <Link
+                  href="/dashboard/user/level-test"
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-xl bg-white dark:bg-white/5 lg:hover:bg-slate-50 dark:lg:hover:bg-white/10 text-ink text-xs sm:text-sm font-semibold border border-slate-200 dark:border-white/10 transition-all active:scale-[0.98] text-center"
+                >
+                  <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-ink-soft shrink-0" />
+                  <span className="truncate">All Tests</span>
+                </Link>
+              </div>
             </div>
           </div>
 
-          {/* CEFR Badge Card */}
-          <div className="shrink-0 p-5 rounded-2xl bg-white/70 dark:bg-white/5 backdrop-blur-md border border-slate-200/80 dark:border-white/10 shadow-lg flex flex-col items-center justify-center text-center min-w-[200px]">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-ink-soft">
-              Current CEFR Level
-            </span>
-            <div className="my-2 px-4 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-brand font-extrabold text-3xl shadow-md shadow-purple-500/30">
-              {userCEFR}
+          {/* CEFR Badge Card (Horizontal compact on mobile, centered card on desktop) */}
+          <div className="shrink-0 p-3.5 sm:p-5 rounded-2xl bg-white/80 dark:bg-white/5 backdrop-blur-md border border-slate-200/80 dark:border-white/10 shadow-sm lg:shadow-lg flex flex-row lg:flex-col items-center justify-between lg:justify-center text-left lg:text-center gap-3 lg:min-w-[200px]">
+            <div className="flex flex-row lg:flex-col items-center gap-3 lg:gap-1.5">
+              <div className="px-3.5 py-1.5 sm:px-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-brand font-extrabold text-xl sm:text-3xl shadow-md shadow-purple-500/30 shrink-0">
+                {userCEFR}
+              </div>
+              <div>
+                <span className="text-[10px] uppercase font-bold tracking-wider text-ink-soft block">
+                  Current CEFR
+                </span>
+                <p className="text-xs sm:text-sm font-bold text-ink leading-tight">{cefrInfo.label}</p>
+                <span className="text-[11px] text-ink-soft font-medium">{cefrInfo.ielts}</span>
+              </div>
             </div>
-            <p className="text-xs font-bold text-ink">{cefrInfo.label}</p>
-            <span className="text-[11px] text-ink-soft font-medium">{cefrInfo.ielts} Equiv.</span>
-            <div className="mt-3 pt-3 border-t border-slate-200 dark:border-white/10 w-full flex items-center justify-between text-[11px]">
-              <span className="text-ink-soft">Tests Completed</span>
+
+            <div className="lg:mt-2 lg:pt-2.5 lg:border-t border-slate-200 dark:border-white/10 lg:w-full flex flex-col lg:flex-row items-end lg:items-center justify-between text-[11px] shrink-0">
+              <span className="text-ink-soft">Completed</span>
               <span className="font-bold text-primary dark:text-purple-300">
                 {attempts.length} {attempts.length === 1 ? "Test" : "Tests"}
               </span>
@@ -212,19 +219,19 @@ export default function DashboardPage() {
       </div>
 
       {/* Metrics Row */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-        <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-paper-card border border-slate-200 dark:border-white/10 shadow-sm space-y-1.5 sm:space-y-2 relative overflow-hidden group hover:border-purple-500/40 transition-colors">
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] sm:text-xs uppercase tracking-wider text-ink-soft font-semibold">
-              Total AI Speaking
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
+        <div className="p-3.5 sm:p-6 rounded-xl sm:rounded-2xl bg-paper-card border border-slate-200 dark:border-white/10 shadow-sm space-y-1.5 sm:space-y-2 relative overflow-hidden group lg:hover:border-purple-500/40 transition-colors">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="text-[10px] sm:text-xs uppercase tracking-wider text-ink-soft font-semibold leading-tight">
+              AI Speaking
             </span>
-            <Mic className="w-4 h-4 text-purple-500" />
+            <Mic className="w-4 h-4 text-purple-500 shrink-0" />
           </div>
-          <h3 className="text-xl sm:text-2xl font-bold text-ink">
+          <h3 className="text-lg sm:text-2xl font-bold text-ink">
             {user?.profile?.totalSpeakingMinutes ?? 45} Mins
           </h3>
           <p className="text-[10px] sm:text-[11px] text-primary dark:text-purple-300 font-medium line-clamp-1">
-            Voice conversations & fluency
+            Voice & fluency
           </p>
         </div>
 
@@ -233,37 +240,38 @@ export default function DashboardPage() {
           onMouseEnter={() => prefetchVault()}
           onTouchStart={() => prefetchVault()}
           onFocus={() => prefetchVault()}
-          className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-paper-card border border-slate-200 dark:border-white/10 shadow-sm space-y-1.5 sm:space-y-2 relative overflow-hidden group hover:border-emerald-500/40 hover:shadow-md transition-all cursor-pointer block"
+          className="p-3.5 sm:p-6 rounded-xl sm:rounded-2xl bg-paper-card border border-slate-200 dark:border-white/10 shadow-sm space-y-1.5 sm:space-y-2 relative overflow-hidden group lg:hover:border-emerald-500/40 lg:hover:shadow-md transition-all cursor-pointer block"
         >
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] sm:text-xs uppercase tracking-wider text-ink-soft font-semibold group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-              Vocabulary Vault
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="text-[10px] sm:text-xs uppercase tracking-wider text-ink-soft font-semibold lg:group-hover:text-emerald-600 dark:lg:group-hover:text-emerald-400 transition-colors leading-tight">
+              Vocab Vault
             </span>
-            <div className="w-7 h-7 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-500 group-hover:scale-110 transition-transform">
-              <BookOpen className="w-4 h-4" />
+            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-500 shrink-0">
+              <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
-          <div className="flex items-baseline justify-between">
-            <h3 className="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">
+          <div className="flex items-center justify-between gap-1">
+            <h3 className="text-lg sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">
               {user?.profile?.vocabLearnedToday ?? 12} Words
             </h3>
-            <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
-              Open Vault <ArrowRight className="w-3 h-3" />
+            <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity shrink-0">
+              <span className="hidden sm:inline">Open Vault</span>
+              <ArrowRight className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
             </span>
           </div>
           <p className="text-[10px] sm:text-[11px] text-ink-soft font-medium line-clamp-1">
-            Explore definitions, collocations & AI practice
+            Definitions & AI practice
           </p>
         </Link>
 
-        <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-paper-card border border-slate-200 dark:border-white/10 shadow-sm space-y-1.5 sm:space-y-2 relative overflow-hidden group hover:border-blue-500/40 transition-colors">
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] sm:text-xs uppercase tracking-wider text-ink-soft font-semibold">
-              AI Practice Sessions
+        <div className="p-3.5 sm:p-6 rounded-xl sm:rounded-2xl bg-paper-card border border-slate-200 dark:border-white/10 shadow-sm space-y-1.5 sm:space-y-2 relative overflow-hidden group lg:hover:border-blue-500/40 transition-colors">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="text-[10px] sm:text-xs uppercase tracking-wider text-ink-soft font-semibold leading-tight">
+              AI Sessions
             </span>
-            <Brain className="w-4 h-4 text-blue-500" />
+            <Brain className="w-4 h-4 text-blue-500 shrink-0" />
           </div>
-          <h3 className="text-xl sm:text-2xl font-bold text-ink">
+          <h3 className="text-lg sm:text-2xl font-bold text-ink">
             {user?.profile?.aiSessionsCount ?? Math.max(attempts.length, 3)}{" "}
             {(user?.profile?.aiSessionsCount ?? Math.max(attempts.length, 3)) === 1
               ? "Session"
@@ -274,14 +282,14 @@ export default function DashboardPage() {
           </p>
         </div>
 
-        <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-paper-card border border-slate-200 dark:border-white/10 shadow-sm space-y-1.5 sm:space-y-2 relative overflow-hidden group hover:border-amber-500/40 transition-colors">
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] sm:text-xs uppercase tracking-wider text-ink-soft font-semibold">
-              Overall AI Accuracy
+        <div className="p-3.5 sm:p-6 rounded-xl sm:rounded-2xl bg-paper-card border border-slate-200 dark:border-white/10 shadow-sm space-y-1.5 sm:space-y-2 relative overflow-hidden group lg:hover:border-amber-500/40 transition-colors">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="text-[10px] sm:text-xs uppercase tracking-wider text-ink-soft font-semibold leading-tight">
+              AI Accuracy
             </span>
-            <Target className="w-4 h-4 text-amber-500" />
+            <Target className="w-4 h-4 text-amber-500 shrink-0" />
           </div>
-          <h3 className="text-xl sm:text-2xl font-bold text-ink">
+          <h3 className="text-lg sm:text-2xl font-bold text-ink">
             {latestAttempt ? `${latestAttempt.percentage}%` : "88%"}
           </h3>
           <p className="text-[10px] sm:text-[11px] text-amber-600 dark:text-amber-400 font-medium line-clamp-1">
@@ -291,104 +299,104 @@ export default function DashboardPage() {
       </div>
 
       {/* Streak Consistency Widget & Placement Assessment Overview */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
         <div className="lg:col-span-1">
           <StreakWidget variant="card" />
         </div>
 
         <div className="lg:col-span-2">
           {latestAttempt ? (
-            <div className="h-full p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-paper-card border border-slate-200 dark:border-white/10 shadow-sm space-y-5 flex flex-col justify-between">
+            <div className="h-full p-4 sm:p-7 rounded-2xl sm:rounded-3xl bg-paper-card border border-slate-200 dark:border-white/10 shadow-sm space-y-4 sm:space-y-5 flex flex-col justify-between">
               <div>
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-white/10">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-3.5 sm:pb-4 border-b border-slate-200/80 dark:border-white/10">
+                  <div className="space-y-1.5">
+                    <div className="flex items-center gap-2 flex-wrap">
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                         <ShieldCheck className="w-3.5 h-3.5" />
-                        Latest Diagnostic Result
+                        Latest Diagnostic
                       </span>
-                      <span className="text-xs text-ink-soft">
-                        • {formatDate(latestAttempt.createdAt)}
+                      <span className="text-[11px] sm:text-xs text-ink-soft">
+                        {formatDate(latestAttempt.createdAt)}
                       </span>
                     </div>
-                    <h2 className="font-brand text-lg sm:text-xl font-bold text-ink">
+                    <h2 className="font-brand text-base sm:text-xl font-bold text-ink">
                       General English Placement Evaluation
                     </h2>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="grid grid-cols-2 sm:flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setSelectedAttempt(latestAttempt)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary dark:text-purple-300 text-xs font-semibold transition-colors border border-primary/20"
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl bg-primary/10 lg:hover:bg-primary/20 text-primary dark:text-purple-300 text-xs font-semibold transition-colors border border-primary/20 cursor-pointer"
                     >
-                      <FileText className="w-3.5 h-3.5" />
-                      <span>Full AI Report</span>
+                      <FileText className="w-3.5 h-3.5 shrink-0" />
+                      <span>AI Report</span>
                     </button>
                     <Link
                       href="/level-test/general"
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-ink text-xs font-medium transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 lg:hover:bg-slate-200 dark:lg:hover:bg-white/10 text-ink text-xs font-medium transition-colors"
                     >
-                      <RotateCcw className="w-3.5 h-3.5" />
+                      <RotateCcw className="w-3.5 h-3.5 shrink-0" />
                       <span>Retake</span>
                     </Link>
                   </div>
                 </div>
 
-                {/* Result Highlights Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4">
+                {/* Result Highlights Grid (3 compact cards on mobile & desktop) */}
+                <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-3.5 sm:pt-4">
                   {/* Score & CEFR */}
-                  <div className="p-3.5 rounded-2xl bg-gradient-to-br from-purple-500/5 to-primary/10 border border-purple-500/20 flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-600 to-primary text-white flex flex-col items-center justify-center shadow-sm shrink-0">
-                      <span className="font-brand font-extrabold text-lg leading-none">
+                  <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-gradient-to-br from-purple-500/5 to-primary/10 border border-purple-500/20 flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-1.5 sm:gap-3 min-w-0">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-purple-600 to-primary text-white flex flex-col items-center justify-center shadow-sm shrink-0">
+                      <span className="font-brand font-extrabold text-sm sm:text-lg leading-none">
                         {latestAttempt.cefrLevel}
                       </span>
-                      <span className="text-[8px] uppercase font-bold tracking-wider opacity-80">
+                      <span className="text-[7px] sm:text-[8px] uppercase font-bold tracking-wider opacity-80">
                         CEFR
                       </span>
                     </div>
-                    <div>
-                      <span className="text-[9px] uppercase font-bold text-ink-soft">
+                    <div className="min-w-0">
+                      <span className="text-[9px] uppercase font-bold text-ink-soft block">
                         Accuracy
                       </span>
-                      <h4 className="text-base font-bold text-ink">
+                      <h4 className="text-sm sm:text-base font-bold text-ink">
                         {latestAttempt.percentage}%
                       </h4>
-                      <p className="text-[10px] text-ink-soft">
-                        {latestAttempt.score}/{latestAttempt.totalQuestions} Correct
+                      <p className="text-[10px] text-ink-soft truncate">
+                        {latestAttempt.score}/{latestAttempt.totalQuestions}
                       </p>
                     </div>
                   </div>
 
                   {/* Time Spent */}
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/5 flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 border border-blue-500/20">
-                      <Clock className="w-5 h-5" />
+                  <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/5 flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-1.5 sm:gap-3 min-w-0">
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 border border-blue-500/20">
+                      <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
-                    <div>
-                      <span className="text-[9px] uppercase font-bold text-ink-soft">
+                    <div className="min-w-0">
+                      <span className="text-[9px] uppercase font-bold text-ink-soft block">
                         Time
                       </span>
-                      <h4 className="text-base font-bold text-ink">
+                      <h4 className="text-sm sm:text-base font-bold text-ink">
                         {formatDuration(latestAttempt.timeSpentSeconds)}
                       </h4>
-                      <p className="text-[10px] text-ink-soft">Completed</p>
+                      <p className="text-[10px] text-ink-soft truncate">Completed</p>
                     </div>
                   </div>
 
                   {/* Proficiency Band */}
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/5 flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/20">
-                      <Award className="w-5 h-5" />
+                  <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/5 flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-1.5 sm:gap-3 min-w-0">
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/20">
+                      <Award className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
-                    <div>
-                      <span className="text-[9px] uppercase font-bold text-ink-soft">
+                    <div className="min-w-0 w-full">
+                      <span className="text-[9px] uppercase font-bold text-ink-soft block">
                         Level
                       </span>
-                      <h4 className="text-sm font-bold text-ink truncate">
+                      <h4 className="text-xs sm:text-sm font-bold text-ink truncate">
                         {getCEFRDescription(latestAttempt.cefrLevel).label}
                       </h4>
-                      <p className="text-[10px] text-ink-soft">
+                      <p className="text-[10px] text-ink-soft truncate">
                         {getCEFRDescription(latestAttempt.cefrLevel).ielts}
                       </p>
                     </div>
@@ -397,7 +405,7 @@ export default function DashboardPage() {
 
                 {/* AI Qualitative Feedback preview */}
                 {latestAttempt.summary && (
-                  <div className="mt-3.5 p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/70 dark:border-white/5 space-y-1.5">
+                  <div className="mt-3.5 p-3 sm:p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/70 dark:border-white/5 space-y-1.5">
                     <div className="flex items-center gap-1.5 text-xs font-bold text-primary dark:text-purple-300">
                       <Brain className="w-3.5 h-3.5" />
                       <span>AI Tutor Recommendation</span>
@@ -410,7 +418,7 @@ export default function DashboardPage() {
               </div>
             </div>
           ) : (
-            <div className="h-full p-6 rounded-2xl sm:rounded-3xl bg-paper-card border border-slate-200 dark:border-white/10 shadow-sm flex flex-col items-center justify-center text-center space-y-3">
+            <div className="h-full p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-paper-card border border-slate-200 dark:border-white/10 shadow-sm flex flex-col items-center justify-center text-center space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary dark:text-purple-300 flex items-center justify-center">
                 <BookOpen className="w-6 h-6" />
               </div>
@@ -424,7 +432,7 @@ export default function DashboardPage() {
               </div>
               <Link
                 href="/level-test/general"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-semibold shadow-sm transition-all"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary lg:hover:bg-primary-dark text-white text-xs font-semibold shadow-sm transition-all"
               >
                 <span>Take Diagnostic Test</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -435,26 +443,26 @@ export default function DashboardPage() {
       </div>
 
       {/* Level Test Attempts & History Log */}
-      <div className="space-y-4">
+      <div className="space-y-3.5 sm:space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="font-brand text-xl sm:text-2xl font-bold text-ink">
-              Level Assessment History & Attempts
+            <h2 className="font-brand text-lg sm:text-2xl font-bold text-ink">
+              Level Assessment History
             </h2>
             <p className="text-xs sm:text-sm text-ink-soft">
-              Track your proficiency trajectory and review detailed diagnostic reports.
+              Track your proficiency progress and review detailed diagnostic reports.
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
-            <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <div className="grid grid-cols-3 sm:inline-flex p-1 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs">
               <button
                 type="button"
                 onClick={() => setActiveTab("all")}
-                className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-lg font-medium transition-all text-center truncate cursor-pointer ${
                   activeTab === "all"
                     ? "bg-white dark:bg-white/10 text-ink shadow-xs"
-                    : "text-ink-soft hover:text-ink"
+                    : "text-ink-soft lg:hover:text-ink"
                 }`}
               >
                 All ({attempts.length})
@@ -462,21 +470,21 @@ export default function DashboardPage() {
               <button
                 type="button"
                 onClick={() => setActiveTab("diagnostic")}
-                className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-lg font-medium transition-all text-center truncate cursor-pointer ${
                   activeTab === "diagnostic"
                     ? "bg-white dark:bg-white/10 text-ink shadow-xs"
-                    : "text-ink-soft hover:text-ink"
+                    : "text-ink-soft lg:hover:text-ink"
                 }`}
               >
-                General English
+                General
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab("ielts")}
-                className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-lg font-medium transition-all text-center truncate cursor-pointer ${
                   activeTab === "ielts"
                     ? "bg-white dark:bg-white/10 text-ink shadow-xs"
-                    : "text-ink-soft hover:text-ink"
+                    : "text-ink-soft lg:hover:text-ink"
                 }`}
               >
                 IELTS
@@ -485,21 +493,21 @@ export default function DashboardPage() {
 
             <Link
               href="/level-test/general"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-primary-dark transition-colors shadow-sm"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-xl bg-primary text-white text-xs font-semibold lg:hover:bg-primary-dark transition-colors shadow-sm shrink-0"
             >
               <span>+ New Test</span>
             </Link>
           </div>
         </div>
 
-        {/* Attempts Table / List */}
+        {/* Attempts Table (Desktop) & Cards (Mobile) */}
         {filteredAttempts.length === 0 ? (
-          <div className="p-8 sm:p-12 rounded-2xl bg-paper-card border border-slate-200 dark:border-white/10 text-center space-y-4">
+          <div className="p-6 sm:p-12 rounded-2xl bg-paper-card border border-slate-200 dark:border-white/10 text-center space-y-4">
             <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary dark:text-purple-300 flex items-center justify-center mx-auto">
               <BookOpen className="w-6 h-6" />
             </div>
             <div className="space-y-1 max-w-md mx-auto">
-              <h3 className="font-brand text-lg font-bold text-ink">
+              <h3 className="font-brand text-base sm:text-lg font-bold text-ink">
                 No level tests taken yet
               </h3>
               <p className="text-xs sm:text-sm text-ink-soft">
@@ -508,131 +516,202 @@ export default function DashboardPage() {
             </div>
             <Link
               href="/level-test/general"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white text-xs sm:text-sm font-semibold hover:bg-primary-dark transition-all shadow-md"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white text-xs sm:text-sm font-semibold lg:hover:bg-primary-dark transition-all shadow-md"
             >
               <span>Take First Diagnostic Test</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         ) : (
-          <div className="rounded-2xl bg-paper-card border border-slate-200 dark:border-white/10 overflow-hidden shadow-sm">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs border-collapse">
-                <thead>
-                  <tr className="border-b border-slate-200 dark:border-white/10 bg-slate-50/75 dark:bg-white/[0.02] text-ink-soft uppercase text-[10px] tracking-wider font-semibold">
-                    <th className="py-3.5 px-4 sm:px-6">Assessment Title</th>
-                    <th className="py-3.5 px-4">CEFR Level</th>
-                    <th className="py-3.5 px-4">Score & Accuracy</th>
-                    <th className="py-3.5 px-4">Duration</th>
-                    <th className="py-3.5 px-4">Date Completed</th>
-                    <th className="py-3.5 px-4 sm:px-6 text-right">Action</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200/60 dark:divide-white/5">
-                  {filteredAttempts.map((att, idx) => {
-                    const isIELTS = att.id?.includes("ielts");
-                    const levelMeta = getCEFRDescription(att.cefrLevel);
+          <>
+            {/* Mobile Card List */}
+            <div className="md:hidden space-y-2.5">
+              {filteredAttempts.map((att, idx) => {
+                const isIELTS = att.id?.includes("ielts");
+                const levelMeta = getCEFRDescription(att.cefrLevel);
 
-                    return (
-                      <tr
-                        key={att.id || idx}
-                        className="hover:bg-slate-50/50 dark:hover:bg-white/[0.02] transition-colors"
-                      >
-                        {/* Assessment Title */}
-                        <td className="py-4 px-4 sm:px-6">
-                          <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary dark:text-purple-300 flex items-center justify-center font-bold text-xs shrink-0 border border-primary/20">
-                              {isIELTS ? "IE" : "GE"}
-                            </div>
-                            <div>
-                              <p className="font-semibold text-ink">
-                                {isIELTS
-                                  ? "IELTS Benchmark Assessment"
-                                  : "General English Diagnostic Test"}
-                              </p>
-                              <span className="text-[11px] text-ink-soft">
-                                {att.totalQuestions} Questions • CEFR Standard
-                              </span>
-                            </div>
-                          </div>
-                        </td>
-
-                        {/* CEFR Level */}
-                        <td className="py-4 px-4">
-                          <span
-                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border ${levelMeta.badge}`}
-                          >
-                            <span>{att.cefrLevel}</span>
-                            <span className="text-[10px] opacity-80">({levelMeta.label})</span>
+                return (
+                  <div
+                    key={att.id || idx}
+                    className="p-3.5 rounded-2xl bg-paper-card border border-slate-200 dark:border-white/10 shadow-sm space-y-3"
+                  >
+                    <div className="flex items-start justify-between gap-2.5">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary dark:text-purple-300 flex items-center justify-center font-bold text-xs shrink-0 border border-primary/20">
+                          {isIELTS ? "IE" : "GE"}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="font-semibold text-xs text-ink truncate">
+                            {isIELTS
+                              ? "IELTS Benchmark Assessment"
+                              : "General English Diagnostic"}
+                          </p>
+                          <span className="text-[11px] text-ink-soft block">
+                            {att.totalQuestions} Questions · {formatDuration(att.timeSpentSeconds)}
                           </span>
-                        </td>
+                        </div>
+                      </div>
 
-                        {/* Score & Accuracy */}
-                        <td className="py-4 px-4">
-                          <div className="space-y-1">
-                            <div className="flex items-center gap-2">
-                              <span className="font-bold text-ink">
-                                {att.score} / {att.totalQuestions}
-                              </span>
-                              <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
-                                {att.percentage}%
-                              </span>
-                            </div>
-                            <div className="w-24 h-1.5 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
-                              <div
-                                className="h-full bg-emerald-500 rounded-full"
-                                style={{ width: `${Math.max(5, att.percentage)}%` }}
-                              />
-                            </div>
-                          </div>
-                        </td>
+                      <span
+                        className={`inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-bold border shrink-0 ${levelMeta.badge}`}
+                      >
+                        {att.cefrLevel}
+                      </span>
+                    </div>
 
-                        {/* Duration */}
-                        <td className="py-4 px-4 text-ink-soft font-mono text-[11px]">
-                          {formatDuration(att.timeSpentSeconds)}
-                        </td>
-
-                        {/* Date */}
-                        <td className="py-4 px-4 text-ink-soft">
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-bold text-ink">
+                          {att.score} / {att.totalQuestions}{" "}
+                          <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                            ({att.percentage}%)
+                          </span>
+                        </span>
+                        <span className="text-[11px] text-ink-soft">
                           {formatDate(att.createdAt)}
-                        </td>
+                        </span>
+                      </div>
+                      <div className="w-full h-1.5 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-emerald-500 rounded-full"
+                          style={{ width: `${Math.max(5, att.percentage)}%` }}
+                        />
+                      </div>
+                    </div>
 
-                        {/* Action */}
-                        <td className="py-4 px-4 sm:px-6 text-right">
-                          <button
-                            type="button"
-                            onClick={() => setSelectedAttempt(att)}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/5 hover:bg-primary hover:text-white dark:hover:bg-primary text-ink text-xs font-semibold transition-colors"
-                          >
-                            <span>View Report</span>
-                            <ChevronRight className="w-3.5 h-3.5" />
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedAttempt(att)}
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 active:bg-primary active:text-white text-ink text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      <span>View Report</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                );
+              })}
             </div>
-          </div>
+
+            {/* Desktop Table */}
+            <div className="hidden md:block rounded-2xl bg-paper-card border border-slate-200 dark:border-white/10 overflow-hidden shadow-sm">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr className="border-b border-slate-200 dark:border-white/10 bg-slate-50/75 dark:bg-white/[0.02] text-ink-soft uppercase text-[10px] tracking-wider font-semibold">
+                      <th className="py-3.5 px-4 sm:px-6">Assessment Title</th>
+                      <th className="py-3.5 px-4">CEFR Level</th>
+                      <th className="py-3.5 px-4">Score & Accuracy</th>
+                      <th className="py-3.5 px-4">Duration</th>
+                      <th className="py-3.5 px-4">Date Completed</th>
+                      <th className="py-3.5 px-4 sm:px-6 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200/60 dark:divide-white/5">
+                    {filteredAttempts.map((att, idx) => {
+                      const isIELTS = att.id?.includes("ielts");
+                      const levelMeta = getCEFRDescription(att.cefrLevel);
+
+                      return (
+                        <tr
+                          key={att.id || idx}
+                          className="hover:bg-slate-50/50 dark:hover:bg-white/[0.02] transition-colors"
+                        >
+                          {/* Assessment Title */}
+                          <td className="py-4 px-4 sm:px-6">
+                            <div className="flex items-center gap-3">
+                              <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary dark:text-purple-300 flex items-center justify-center font-bold text-xs shrink-0 border border-primary/20">
+                                {isIELTS ? "IE" : "GE"}
+                              </div>
+                              <div>
+                                <p className="font-semibold text-ink">
+                                  {isIELTS
+                                    ? "IELTS Benchmark Assessment"
+                                    : "General English Diagnostic Test"}
+                                </p>
+                                <span className="text-[11px] text-ink-soft">
+                                  {att.totalQuestions} Questions • CEFR Standard
+                                </span>
+                              </div>
+                            </div>
+                          </td>
+
+                          {/* CEFR Level */}
+                          <td className="py-4 px-4">
+                            <span
+                              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border ${levelMeta.badge}`}
+                            >
+                              <span>{att.cefrLevel}</span>
+                              <span className="text-[10px] opacity-80">({levelMeta.label})</span>
+                            </span>
+                          </td>
+
+                          {/* Score & Accuracy */}
+                          <td className="py-4 px-4">
+                            <div className="space-y-1">
+                              <div className="flex items-center gap-2">
+                                <span className="font-bold text-ink">
+                                  {att.score} / {att.totalQuestions}
+                                </span>
+                                <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                                  {att.percentage}%
+                                </span>
+                              </div>
+                              <div className="w-24 h-1.5 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
+                                <div
+                                  className="h-full bg-emerald-500 rounded-full"
+                                  style={{ width: `${Math.max(5, att.percentage)}%` }}
+                                />
+                              </div>
+                            </div>
+                          </td>
+
+                          {/* Duration */}
+                          <td className="py-4 px-4 text-ink-soft font-mono text-[11px]">
+                            {formatDuration(att.timeSpentSeconds)}
+                          </td>
+
+                          {/* Date */}
+                          <td className="py-4 px-4 text-ink-soft">
+                            {formatDate(att.createdAt)}
+                          </td>
+
+                          {/* Action */}
+                          <td className="py-4 px-4 sm:px-6 text-right">
+                            <button
+                              type="button"
+                              onClick={() => setSelectedAttempt(att)}
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/5 hover:bg-primary hover:text-white dark:hover:bg-primary text-ink text-xs font-semibold transition-colors cursor-pointer"
+                            >
+                              <span>View Report</span>
+                              <ChevronRight className="w-3.5 h-3.5" />
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </>
         )}
       </div>
 
       {/* Detailed Evaluation Report Modal */}
       {selectedAttempt && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn">
-          <div className="w-full max-w-2xl bg-paper-card border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-fadeIn">
+          <div className="w-full max-w-2xl bg-paper-card border border-slate-200 dark:border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-2xl space-y-5 sm:space-y-6 max-h-[90vh] overflow-y-auto">
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 to-primary text-white flex items-center justify-center font-brand font-extrabold text-lg shadow-md shadow-purple-500/20">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3.5 sm:pb-4 gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 to-primary text-white flex items-center justify-center font-brand font-extrabold text-base sm:text-lg shadow-md shadow-purple-500/20 shrink-0">
                   {selectedAttempt.cefrLevel}
                 </div>
-                <div>
-                  <h3 className="font-brand text-lg font-bold text-ink">
+                <div className="min-w-0">
+                  <h3 className="font-brand text-base sm:text-lg font-bold text-ink truncate">
                     Diagnostic Assessment Report
                   </h3>
-                  <p className="text-xs text-ink-soft">
+                  <p className="text-[11px] sm:text-xs text-ink-soft truncate">
                     Evaluated on {formatDate(selectedAttempt.createdAt)}
                   </p>
                 </div>
@@ -641,44 +720,45 @@ export default function DashboardPage() {
               <button
                 type="button"
                 onClick={() => setSelectedAttempt(null)}
-                className="w-8 h-8 rounded-xl text-ink-soft hover:text-ink hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center text-sm font-bold transition-colors"
+                className="w-8 h-8 rounded-xl text-ink-soft hover:text-ink hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                aria-label="Close report"
               >
-                ✕
+                <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Score & CEFR Summary */}
-            <div className="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/5 text-center">
-              <div>
-                <span className="text-[10px] uppercase font-bold text-ink-soft">
-                  Assigned Level
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/5 text-center">
+              <div className="min-w-0">
+                <span className="text-[9px] sm:text-[10px] uppercase font-bold text-ink-soft block">
+                  Level
                 </span>
-                <p className="text-xl font-bold font-brand text-primary dark:text-purple-300">
+                <p className="text-base sm:text-xl font-bold font-brand text-primary dark:text-purple-300">
                   CEFR {selectedAttempt.cefrLevel}
                 </p>
-                <span className="text-[10px] text-ink-soft">
+                <span className="text-[10px] text-ink-soft block truncate">
                   {getCEFRDescription(selectedAttempt.cefrLevel).label}
                 </span>
               </div>
-              <div>
-                <span className="text-[10px] uppercase font-bold text-ink-soft">
-                  Total Score
+              <div className="min-w-0">
+                <span className="text-[9px] sm:text-[10px] uppercase font-bold text-ink-soft block">
+                  Score
                 </span>
-                <p className="text-xl font-bold font-brand text-ink">
-                  {selectedAttempt.score} / {selectedAttempt.totalQuestions}
+                <p className="text-base sm:text-xl font-bold font-brand text-ink">
+                  {selectedAttempt.score}/{selectedAttempt.totalQuestions}
                 </p>
-                <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold block truncate">
                   {selectedAttempt.percentage}% Accuracy
                 </span>
               </div>
-              <div>
-                <span className="text-[10px] uppercase font-bold text-ink-soft">
-                  Time Spent
+              <div className="min-w-0">
+                <span className="text-[9px] sm:text-[10px] uppercase font-bold text-ink-soft block">
+                  Time
                 </span>
-                <p className="text-xl font-bold font-brand text-ink">
+                <p className="text-base sm:text-xl font-bold font-brand text-ink">
                   {formatDuration(selectedAttempt.timeSpentSeconds)}
                 </p>
-                <span className="text-[10px] text-ink-soft">Completed</span>
+                <span className="text-[10px] text-ink-soft block truncate">Completed</span>
               </div>
             </div>
 
@@ -755,7 +835,7 @@ export default function DashboardPage() {
 
             {/* AI Summary */}
             {selectedAttempt.summary && (
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/5 space-y-2">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/5 space-y-2">
                 <div className="flex items-center gap-2 text-xs font-bold text-primary dark:text-purple-300">
                   <Brain className="w-4 h-4" />
                   <span>AI Proficiency Analysis</span>
@@ -804,17 +884,17 @@ export default function DashboardPage() {
             </div>
 
             {/* Modal Actions */}
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-200 dark:border-white/10">
+            <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 sm:gap-3 pt-3 border-t border-slate-200 dark:border-white/10">
               <button
                 type="button"
                 onClick={() => setSelectedAttempt(null)}
-                className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-ink text-xs sm:text-sm font-medium transition-colors"
+                className="px-4 py-2.5 sm:py-2 rounded-xl bg-slate-100 dark:bg-white/5 lg:hover:bg-slate-200 dark:lg:hover:bg-white/10 text-ink text-xs sm:text-sm font-medium transition-colors text-center cursor-pointer"
               >
                 Close Report
               </button>
               <Link
                 href="/level-test/general"
-                className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs sm:text-sm font-semibold transition-colors"
+                className="px-4 py-2.5 sm:py-2 rounded-xl bg-primary lg:hover:bg-primary-dark text-white text-xs sm:text-sm font-semibold transition-colors text-center"
               >
                 Retake Placement Test
               </Link>

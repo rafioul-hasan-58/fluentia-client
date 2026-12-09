@@ -185,7 +185,7 @@ export function StreakWidget({
   return (
     <>
       <div
-        className={`p-5 sm:p-6 rounded-2xl bg-paper-card border border-slate-200 dark:border-white/10 shadow-sm space-y-4 relative overflow-hidden group hover:border-amber-500/40 transition-all ${className}`}
+        className={`p-4 sm:p-6 rounded-2xl bg-paper-card border border-slate-200 dark:border-white/10 shadow-sm space-y-4 relative overflow-hidden group lg:hover:border-amber-500/40 transition-all ${className}`}
       >
         {/* Glow ambient background */}
         <div className="absolute -top-10 -right-10 w-36 h-36 bg-amber-500/10 dark:bg-amber-500/15 rounded-full blur-2xl -z-0 pointer-events-none" />
@@ -225,11 +225,11 @@ export function StreakWidget({
             </span>
           </div>
 
-          <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
+          <div className="grid grid-cols-7 gap-1 sm:gap-2">
             {weekDays.map((day, idx) => (
               <div
                 key={idx}
-                className={`flex flex-col items-center justify-center p-2 rounded-xl text-center border transition-all ${
+                className={`flex flex-col items-center justify-center p-1.5 sm:p-2 rounded-xl text-center border transition-all ${
                   day.isDone
                     ? `bg-gradient-to-b from-amber-500/20 to-orange-500/20 border-amber-500/40 text-amber-700 dark:text-amber-300 font-bold shadow-2xs ${
                         day.isToday ? "ring-2 ring-amber-500/50" : ""
