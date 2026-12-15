@@ -66,7 +66,7 @@ export interface VocabularyFilterBarProps {
   onMonthChange?: (month: string) => void;
   viewMode: "grid" | "table";
   setViewMode: (mode: "grid" | "table") => void;
-  loadVocabularies: () => void;
+  loadVocabularies: () => void | Promise<void>;
   isLoading: boolean;
   isStorySelectMode?: boolean;
   setIsStorySelectMode?: (val: boolean | ((prev: boolean) => boolean)) => void;
@@ -123,6 +123,18 @@ const VocabularyFilterBar = ({
   const [isStatusDropdownOpen, setIsStatusDropdownOpen] = useState(false);
   const [isLevelDropdownOpen, setIsLevelDropdownOpen] = useState(false);
   const [isMasteryDropdownOpen, setIsMasteryDropdownOpen] = useState(false);
+
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+  const handleRefreshClick = async () => {
+    setIsRefreshing(true);
+    const minSpin = new Promise((resolve) => setTimeout(resolve, 500));
+    try {
+      await Promise.all([Promise.resolve(loadVocabularies()), minSpin]);
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
 
   const posDropdownRef = useRef<HTMLDivElement>(null);
   const statusDropdownRef = useRef<HTMLDivElement>(null);
@@ -717,11 +729,13 @@ const VocabularyFilterBar = ({
         <div className="flex items-center gap-3 shrink-0">
           {/* Refresh Button */}
           <button
-            onClick={loadVocabularies}
+            type="button"
+            onClick={handleRefreshClick}
             title="Refresh vocabulary"
-            className="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-2 px-3.5 py-2.5 sm:py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 lg:hover:text-indigo-600 dark:lg:hover:text-indigo-400 lg:hover:border-indigo-300 dark:lg:hover:border-indigo-700 transition-colors shadow-sm cursor-pointer text-xs sm:text-sm font-semibold active:scale-95"
           >
-            <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
+            <RefreshCw className={`w-4 h-4 shrink-0 ${isLoading || isRefreshing ? "animate-spin" : ""}`} />
+            <span>Refresh</span>
           </button>
 
           {/* View Mode Toggle (Grid vs Table) */}
@@ -731,7 +745,7 @@ const VocabularyFilterBar = ({
               title="Grid View"
               className={`p-2 rounded-xl transition-all cursor-pointer ${viewMode === "grid"
                 ? "bg-indigo-600 text-white shadow-sm"
-                : "text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                : "text-slate-400 lg:hover:text-slate-700 dark:lg:hover:text-slate-200"
                 }`}
             >
               <LayoutGrid className="w-4 h-4" />
@@ -741,7 +755,7 @@ const VocabularyFilterBar = ({
               title="Table View (Compact)"
               className={`p-2 rounded-xl transition-all cursor-pointer ${viewMode === "table"
                 ? "bg-indigo-600 text-white shadow-sm"
-                : "text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                : "text-slate-400 lg:hover:text-slate-700 dark:lg:hover:text-slate-200"
                 }`}
             >
               <Table className="w-4 h-4" />

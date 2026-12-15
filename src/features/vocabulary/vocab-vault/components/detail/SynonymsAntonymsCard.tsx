@@ -11,6 +11,9 @@ interface SynonymsAntonymsCardProps {
   wordData: VocabularyItem;
 }
 
+const capitalizeWord = (text: string) =>
+  text ? text.charAt(0).toUpperCase() + text.slice(1) : "";
+
 export function SynonymsAntonymsCard({ wordData }: SynonymsAntonymsCardProps) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4">
@@ -23,7 +26,7 @@ export function SynonymsAntonymsCard({ wordData }: SynonymsAntonymsCardProps) {
         <div className="flex flex-wrap gap-1.5">
           {wordData.synonyms && wordData.synonyms.length > 0 ? (
             wordData.synonyms.map((syn: any, idx: number) => {
-              const synText = getWordRelationText(syn);
+              const synText = capitalizeWord(getWordRelationText(syn));
               const synBangla = getWordRelationBangla(syn);
               return (
                 <Link
@@ -33,7 +36,7 @@ export function SynonymsAntonymsCard({ wordData }: SynonymsAntonymsCardProps) {
                   )}`}
                   className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80 lg:hover:scale-105 transition-transform"
                 >
-                  <span>{synText}</span>
+                  <span className="capitalize">{synText}</span>
                   {synBangla && (
                     <span className="text-[10px] opacity-75 font-bangla">
                       ({synBangla})
@@ -57,7 +60,7 @@ export function SynonymsAntonymsCard({ wordData }: SynonymsAntonymsCardProps) {
         <div className="flex flex-wrap gap-1.5">
           {wordData.antonyms && wordData.antonyms.length > 0 ? (
             wordData.antonyms.map((ant: any, idx: number) => {
-              const antText = getWordRelationText(ant);
+              const antText = capitalizeWord(getWordRelationText(ant));
               const antBangla = getWordRelationBangla(ant);
               return (
                 <Link
@@ -67,7 +70,7 @@ export function SynonymsAntonymsCard({ wordData }: SynonymsAntonymsCardProps) {
                   )}`}
                   className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/80 lg:hover:scale-105 transition-transform"
                 >
-                  <span>{antText}</span>
+                  <span className="capitalize">{antText}</span>
                   {antBangla && (
                     <span className="text-[10px] opacity-75 font-bangla">
                       ({antBangla})

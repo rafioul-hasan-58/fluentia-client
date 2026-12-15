@@ -660,14 +660,17 @@ export default function VocabularyFullscreenModal({
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {activeFullscreenVocab.word.synonyms && activeFullscreenVocab.word.synonyms.length > 0 ? (
-                        activeFullscreenVocab.word.synonyms.map((syn: any, idx: number) => (
-                          <span
-                            key={idx}
-                            className="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80"
-                          >
-                            {getWordRelationText(syn)}
-                          </span>
-                        ))
+                        activeFullscreenVocab.word.synonyms.map((syn: any, idx: number) => {
+                          const synText = getWordRelationText(syn);
+                          return (
+                            <span
+                              key={idx}
+                              className="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80 capitalize"
+                            >
+                              {synText ? synText.charAt(0).toUpperCase() + synText.slice(1) : ""}
+                            </span>
+                          );
+                        })
                       ) : isLoadingDetails ? (
                         <div className="flex flex-wrap gap-1.5 animate-pulse w-full">
                           <div className="h-6 w-16 rounded-lg bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/50 dark:border-emerald-800/50" />
@@ -688,14 +691,17 @@ export default function VocabularyFullscreenModal({
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {activeFullscreenVocab.word.antonyms && activeFullscreenVocab.word.antonyms.length > 0 ? (
-                        activeFullscreenVocab.word.antonyms.map((ant: any, idx: number) => (
-                          <span
-                            key={idx}
-                            className="px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/80"
-                          >
-                            {getWordRelationText(ant)}
-                          </span>
-                        ))
+                        activeFullscreenVocab.word.antonyms.map((ant: any, idx: number) => {
+                          const antText = getWordRelationText(ant);
+                          return (
+                            <span
+                              key={idx}
+                              className="px-2.5 py-1 rounded-lg text-xs font-medium bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/80 capitalize"
+                            >
+                              {antText ? antText.charAt(0).toUpperCase() + antText.slice(1) : ""}
+                            </span>
+                          );
+                        })
                       ) : isLoadingDetails ? (
                         <div className="flex flex-wrap gap-1.5 animate-pulse w-full">
                           <div className="h-6 w-16 rounded-lg bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200/50 dark:border-rose-800/50" />

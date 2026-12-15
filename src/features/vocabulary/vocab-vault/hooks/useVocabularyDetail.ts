@@ -448,6 +448,7 @@ export function useVocabularyDetail(word: string) {
     setIsDeleting(true);
     try {
       await deleteMyVocabulary(itemToDelete.id);
+      await queryClient.invalidateQueries({ queryKey: ["vocabularies"] });
       router.push("/dashboard/user/vocabulary");
     } catch (err) {
       console.error("Error deleting vocabulary:", err);
@@ -513,6 +514,7 @@ export function useVocabularyDetail(word: string) {
       });
       if (updated) {
         setItem(updated);
+        await queryClient.invalidateQueries({ queryKey: ["vocabularies"] });
         setEditFeedback({
           text: "Vocabulary updated successfully!",
           type: "success",
@@ -667,6 +669,7 @@ export function useVocabularyDetail(word: string) {
     if (item.id && !item.id.startsWith("untracked-")) {
       try {
         await updateMyVocabulary(item.id, { isFavorite: nextVal });
+        await queryClient.invalidateQueries({ queryKey: ["vocabularies"] });
       } catch (err) {
         console.warn("Could not save favorite state:", err);
       }
@@ -681,6 +684,7 @@ export function useVocabularyDetail(word: string) {
     if (item.id && !item.id.startsWith("untracked-")) {
       try {
         await updateMyVocabulary(item.id, { masteryLevel: stars });
+        await queryClient.invalidateQueries({ queryKey: ["vocabularies"] });
       } catch (err) {
         console.warn("Could not update mastery level:", err);
       }
@@ -695,6 +699,7 @@ export function useVocabularyDetail(word: string) {
     if (item.id && !item.id.startsWith("untracked-")) {
       try {
         await updateMyVocabulary(item.id, { vocabularyStatus: newStatus });
+        await queryClient.invalidateQueries({ queryKey: ["vocabularies"] });
       } catch (err) {
         console.warn("Could not update status:", err);
       }
@@ -708,6 +713,7 @@ export function useVocabularyDetail(word: string) {
     try {
       if (item.id && !item.id.startsWith("untracked-")) {
         await updateMyVocabulary(item.id, { notes: notesText.trim() });
+        await queryClient.invalidateQueries({ queryKey: ["vocabularies"] });
       }
       setItem((prev) => (prev ? { ...prev, notes: notesText.trim() } : null));
       setNotesSavedSuccess(true);
@@ -734,6 +740,7 @@ export function useVocabularyDetail(word: string) {
     try {
       if (item.id && !item.id.startsWith("untracked-")) {
         await updateMyVocabulary(item.id, { mySentences: updatedSentences });
+        await queryClient.invalidateQueries({ queryKey: ["vocabularies"] });
       }
       setItem((prev) =>
         prev ? { ...prev, mySentences: updatedSentences } : null
@@ -763,6 +770,7 @@ export function useVocabularyDetail(word: string) {
     if (item.id && !item.id.startsWith("untracked-")) {
       try {
         await updateMyVocabulary(item.id, { mySentences: updatedSentences });
+        await queryClient.invalidateQueries({ queryKey: ["vocabularies"] });
       } catch (err) {
         console.warn("Could not delete sentence:", err);
       }

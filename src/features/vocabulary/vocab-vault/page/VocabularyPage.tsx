@@ -24,6 +24,7 @@ const VocabularyPage = () => {
     meta,
     stats,
     isLoading,
+    isFetching,
     currentPage,
     setCurrentPage,
     pageSize,
@@ -578,6 +579,8 @@ const VocabularyPage = () => {
         )
       );
 
+      await loadVocabularies();
+
       setEditFeedback({
         type: "success",
         text: `Updated '${editingItem.word.word}' successfully!`,
@@ -721,7 +724,7 @@ const VocabularyPage = () => {
         viewMode={viewMode}
         setViewMode={setViewMode}
         loadVocabularies={loadVocabularies}
-        isLoading={isLoading}
+        isLoading={isLoading || isFetching}
         isStorySelectMode={isStorySelectMode}
         setIsStorySelectMode={setIsStorySelectMode}
         selectedStoryItems={selectedStoryItems}

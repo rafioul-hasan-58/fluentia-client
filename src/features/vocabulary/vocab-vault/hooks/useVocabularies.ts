@@ -616,10 +616,19 @@ export function useVocabularies() {
     [queryClient, queryKey]
   );
 
-  // Combined reload function (e.g. for refresh button or after adding word)
+  // Combined reload function (e.g. for refresh button or after adding/updating word)
   const loadVocabularies = useCallback(async () => {
+    await queryClient.invalidateQueries({
+      queryKey: ["vocabularies"],
+      refetchType: "none",
+    });
     await Promise.all([refetchVocabularies(), fetchStats()]);
-  }, [refetchVocabularies, fetchStats]);
+  }, [queryClient, refetchVocabularies, fetchStats]);
+
+  // Helper to refetch active filtered queries after any mutation
+  const syncVocabQueriesWithFilters = useCallback(async () => {
+    await queryClient.invalidateQueries({ queryKey: ["vocabularies"] });
+  }, [queryClient]);
 
   // Mutation: Toggle favorite
   const handleToggleFavorite = async (item: MyVocabularyItem) => {
@@ -642,8 +651,7 @@ export function useVocabularies() {
       await updateMyVocabulary(item.id, {
         isFavorite: updatedFav,
       });
-      // Sync fresh stats
-      fetchStats();
+      await Promise.all([syncVocabQueriesWithFilters(), fetchStats()]);
     } catch (err) {
       console.warn("Could not sync favorite toggle", err);
       // Revert optimistic update
@@ -663,7 +671,7 @@ export function useVocabularies() {
 
     try {
       await updateMyVocabulary(item.id, { vocabularyStatus: status });
-      fetchStats();
+      await Promise.all([syncVocabQueriesWithFilters(), fetchStats()]);
     } catch (err) {
       console.warn("Could not sync status update", err);
       setVocabularies((prev) =>
@@ -674,15 +682,19 @@ export function useVocabularies() {
 
   // Mutation: Rate mastery (1-5)
   const handleSetMastery = async (item: MyVocabularyItem, level: number) => {
+    const oldMastery = item.masteryLevel;
     setVocabularies((prev) =>
       prev.map((v) => (v.id === item.id ? { ...v, masteryLevel: level } : v))
     );
 
     try {
       await updateMyVocabulary(item.id, { masteryLevel: level });
-      fetchStats();
+      await Promise.all([syncVocabQueriesWithFilters(), fetchStats()]);
     } catch (err) {
       console.warn("Could not sync mastery update", err);
+      setVocabularies((prev) =>
+        prev.map((v) => (v.id === item.id ? { ...v, masteryLevel: oldMastery } : v))
+      );
     }
   };
 
@@ -699,6 +711,7 @@ export function useVocabularies() {
 
     try {
       await updateMyVocabulary(item.id, { mySentences: updatedSentences });
+      await syncVocabQueriesWithFilters();
     } catch (err) {
       console.warn("Could not sync sentence addition", err);
     }
@@ -713,6 +726,7 @@ export function useVocabularies() {
       setVocabularies((prev) =>
         prev.map((v) => (v.id === item.id ? { ...v, notes: noteText } : v))
       );
+      await syncVocabQueriesWithFilters();
     } finally {
       setSavingNoteId(null);
     }
