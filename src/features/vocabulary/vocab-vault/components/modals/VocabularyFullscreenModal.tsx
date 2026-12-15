@@ -22,6 +22,7 @@ import {
   CheckCircle2,
   Keyboard,
   RefreshCw,
+  Calendar,
 } from "lucide-react";
 import { POS_COLORS, highlightPhrase } from "../../constants/vocabularyConstants";
 
@@ -225,6 +226,27 @@ export default function VocabularyFullscreenModal({
                           CEFR {activeFullscreenVocab.word.englishLevel || activeFullscreenVocab.word.cefrLevel}
                         </span>
                       )}
+
+                      {(() => {
+                        const rawDate = activeFullscreenVocab.createdAt || activeFullscreenVocab.word.createdAt;
+                        if (!rawDate) return null;
+                        const d = new Date(rawDate);
+                        if (isNaN(d.getTime())) return null;
+                        const formatted = d.toLocaleDateString("en-US", {
+                          day: "numeric",
+                          month: "short",
+                          year: "numeric",
+                        });
+                        return (
+                          <span
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400"
+                            title={`Added on ${formatted}`}
+                          >
+                            <Calendar className="w-3 h-3 text-slate-400 dark:text-slate-500 shrink-0" />
+                            <span>{formatted}</span>
+                          </span>
+                        );
+                      })()}
 
                       {activeFullscreenVocab.word.ipa && (
                         <span className="text-sm font-mono text-slate-400 dark:text-slate-500">

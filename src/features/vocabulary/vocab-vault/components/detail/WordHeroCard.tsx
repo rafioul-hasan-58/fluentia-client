@@ -1,5 +1,6 @@
 import React from "react";
 import {
+  Calendar,
   Edit3,
   ExternalLink,
   GraduationCap,
@@ -39,6 +40,18 @@ export function WordHeroCard({
 }: WordHeroCardProps) {
   const { word: wordData } = item;
 
+  const formattedCreatedAt = (() => {
+    const rawDate = item.createdAt || wordData.createdAt;
+    if (!rawDate) return null;
+    const d = new Date(rawDate);
+    if (isNaN(d.getTime())) return null;
+    return d.toLocaleDateString("en-US", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  })();
+
   return (
     <div className="p-3.5 sm:p-6 lg:p-7 rounded-xl sm:rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3.5 sm:space-y-5">
       {/* Word Header, Level, POS, Audio Button & Actions */}
@@ -62,6 +75,16 @@ export function WordHeroCard({
             {(wordData.englishLevel || wordData.cefrLevel) && (
               <span className="px-2 py-0.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
                 CEFR {wordData.englishLevel || wordData.cefrLevel}
+              </span>
+            )}
+
+            {formattedCreatedAt && (
+              <span
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400"
+                title={`Added on ${formattedCreatedAt}`}
+              >
+                <Calendar className="w-3 h-3 text-slate-400 dark:text-slate-500 shrink-0" />
+                <span>{formattedCreatedAt}</span>
               </span>
             )}
 
