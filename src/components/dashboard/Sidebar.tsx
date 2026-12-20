@@ -176,6 +176,18 @@ const NAV_ITEMS: { category?: string; items: NavItem[] }[] = [
               </svg>
             ),
           },
+          {
+            name: "Flashcards",
+            href: "/dashboard/user/vocabulary/flashcards",
+            icon: ({ className }) => (
+              <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect width="16" height="12" x="4" y="6" rx="2" />
+                <path d="M7 3h10" />
+                <path d="M8 11h8" />
+                <path d="M8 14h5" />
+              </svg>
+            ),
+          },
         ],
       },
       {
@@ -351,7 +363,8 @@ export function Sidebar({
       return (
         Boolean(pathname?.startsWith("/dashboard/user/vocabulary")) &&
         !pathname?.startsWith("/dashboard/user/vocabulary/stories") &&
-        !pathname?.startsWith("/dashboard/user/vocabulary/story-details")
+        !pathname?.startsWith("/dashboard/user/vocabulary/story-details") &&
+        !pathname?.startsWith("/dashboard/user/vocabulary/flashcards")
       );
     }
     if (childHref === "/dashboard/user/vocabulary/stories") {
@@ -359,6 +372,9 @@ export function Sidebar({
         Boolean(pathname?.startsWith("/dashboard/user/vocabulary/stories")) ||
         Boolean(pathname?.startsWith("/dashboard/user/vocabulary/story-details"))
       );
+    }
+    if (childHref === "/dashboard/user/vocabulary/flashcards") {
+      return Boolean(pathname?.startsWith("/dashboard/user/vocabulary/flashcards"));
     }
     return pathname === childHref || Boolean(pathname?.startsWith(childHref));
   };
