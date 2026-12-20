@@ -187,12 +187,12 @@ export function Flashcard3DCard({
               handleCardClick();
             }
           }}
-          className={`flashcard-inner cursor-pointer min-h-[340px] sm:min-h-[390px] ${
+          className={`flashcard-inner cursor-pointer min-h-[300px] sm:min-h-[380px] ${
             isFlipped ? "is-flipped" : ""
           }`}
         >
           {/* ================= FRONT FACE ================= */}
-          <div className="flashcard-face relative min-h-[340px] sm:min-h-[390px] p-5 sm:p-8 rounded-3xl bg-white dark:bg-[#131024] border border-slate-200/90 dark:border-purple-500/20 shadow-lg dark:shadow-[0_18px_50px_-15px_rgba(124,58,237,0.28)] flex flex-col justify-between overflow-hidden">
+          <div className="flashcard-face relative min-h-[300px] sm:min-h-[380px] p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#131024] border border-slate-200/90 dark:border-purple-500/20 shadow-lg dark:shadow-[0_18px_50px_-15px_rgba(124,58,237,0.28)] flex flex-col justify-between overflow-hidden">
             {/* Subtle top accent line */}
             <div
               aria-hidden="true"
@@ -242,8 +242,8 @@ export function Flashcard3DCard({
 
             {/* Front Center Body */}
             {studyMode === "word-to-meaning" ? (
-              <div className="my-auto py-5 text-center space-y-3.5">
-                <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight capitalize break-words">
+              <div className="my-auto py-4 text-center space-y-3">
+                <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight capitalize break-words">
                   {wordData.word}
                 </h2>
 
@@ -372,7 +372,7 @@ export function Flashcard3DCard({
           </div>
 
           {/* ================= BACK FACE ================= */}
-          <div className="flashcard-face flashcard-face-back absolute inset-0 min-h-[340px] sm:min-h-[390px] p-5 sm:p-8 rounded-3xl bg-white dark:bg-[#131024] border border-purple-500/30 dark:border-purple-400/30 shadow-lg dark:shadow-[0_18px_50px_-15px_rgba(124,58,237,0.35)] flex flex-col justify-between overflow-y-auto">
+          <div className="flashcard-face flashcard-face-back absolute inset-0 min-h-[300px] sm:min-h-[380px] p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#131024] border border-purple-500/30 dark:border-purple-400/30 shadow-lg dark:shadow-[0_18px_50px_-15px_rgba(124,58,237,0.35)] flex flex-col justify-between overflow-y-auto">
             {/* Top Bar */}
             <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-white/[0.07]">
               <div className="flex items-center gap-2 min-w-0">

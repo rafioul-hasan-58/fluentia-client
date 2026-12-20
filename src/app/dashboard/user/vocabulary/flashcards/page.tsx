@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function VocabFlashcardsRoute() {
   return (
-    <main className="max-w-7xl mx-auto px-0 sm:px-6 lg:px-8 py-4 sm:py-8 w-full">
+    <main className="w-full py-1 sm:py-2">
       <VocabFlashcardsPage />
     </main>
   );

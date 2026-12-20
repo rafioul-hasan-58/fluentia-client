@@ -61,9 +61,9 @@ export function FlashcardDeckToolbar({
   onRefresh,
 }: FlashcardDeckToolbarProps) {
   return (
-    <div className="p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-[#141226] border border-slate-200 dark:border-white/10 shadow-xs space-y-3">
-      {/* Row 1: Smart Study Deck Pills */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+    <div className="p-3 sm:p-4 rounded-2xl bg-white dark:bg-[#141226] border border-slate-200 dark:border-white/10 shadow-xs space-y-3">
+      {/* Row 1: Smart Study Deck Pills (wrapped cleanly on mobile, no horizontal scrollbar) */}
+      <div className="flex flex-wrap items-center gap-1.5">
         {DECK_OPTIONS.map((deck) => {
           const isActive = selectedDeck === deck.id;
           const count = deckCounts[deck.id];
@@ -72,7 +72,7 @@ export function FlashcardDeckToolbar({
               key={deck.id}
               type="button"
               onClick={() => setSelectedDeck(deck.id)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer border ${
                 isActive
                   ? "bg-primary text-white border-primary shadow-xs"
                   : "bg-slate-50 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-white/10 lg:hover:bg-slate-100 dark:lg:hover:bg-white/[0.08]"
@@ -96,14 +96,14 @@ export function FlashcardDeckToolbar({
       </div>
 
       {/* Row 2: Filters & Study Mode Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-white/[0.06]">
-        <div className="flex flex-wrap items-center gap-2">
-          {/* Part of Speech Select */}
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 pt-2.5 border-t border-slate-100 dark:border-white/[0.06]">
+        {/* Left: POS + Level + Recall Mode */}
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
           <select
             aria-label="Filter by part of speech"
             value={selectedPos}
             onChange={(e) => setSelectedPos(e.target.value as PartOfSpeech | "ALL")}
-            className="h-9 px-3 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500/30 cursor-pointer"
+            className="w-full sm:w-auto h-9 px-3 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500/30 cursor-pointer"
           >
             <option value="ALL">All Types</option>
             {ALL_POS_OPTIONS.map((pos) => (
@@ -113,12 +113,11 @@ export function FlashcardDeckToolbar({
             ))}
           </select>
 
-          {/* CEFR Level Select */}
           <select
             aria-label="Filter by CEFR level"
             value={selectedLevel}
             onChange={(e) => setSelectedLevel(e.target.value)}
-            className="h-9 px-3 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500/30 cursor-pointer"
+            className="w-full sm:w-auto h-9 px-3 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500/30 cursor-pointer"
           >
             {CEFR_LEVELS.map((lvl) => (
               <option key={lvl} value={lvl}>
@@ -127,7 +126,6 @@ export function FlashcardDeckToolbar({
             ))}
           </select>
 
-          {/* Recall Mode Toggle */}
           <button
             type="button"
             onClick={() =>
@@ -137,7 +135,7 @@ export function FlashcardDeckToolbar({
                   : "word-to-meaning"
               )
             }
-            className="h-9 inline-flex items-center gap-1.5 px-3 rounded-xl bg-purple-500/10 border border-purple-500/25 text-purple-700 dark:text-purple-300 text-xs font-semibold lg:hover:bg-purple-500/15 transition-colors cursor-pointer"
+            className="col-span-2 sm:col-span-1 w-full sm:w-auto h-9 inline-flex items-center justify-center gap-1.5 px-3 rounded-xl bg-purple-500/10 border border-purple-500/25 text-purple-700 dark:text-purple-300 text-xs font-semibold lg:hover:bg-purple-500/15 transition-colors cursor-pointer"
             title="Switch recall direction"
           >
             <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" />
@@ -149,12 +147,12 @@ export function FlashcardDeckToolbar({
           </button>
         </div>
 
-        {/* Right Controls: Auto Audio, Shuffle, Refresh */}
-        <div className="flex items-center gap-2">
+        {/* Right: Auto Audio, Shuffle, Refresh (Equal 3-column grid on mobile, inline on sm+) */}
+        <div className="grid grid-cols-3 sm:flex items-center gap-2">
           <button
             type="button"
             onClick={() => setAutoAudio(!autoAudio)}
-            className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
+            className={`h-9 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
               autoAudio
                 ? "bg-indigo-500/15 border-indigo-500/30 text-indigo-700 dark:text-indigo-300"
                 : "bg-slate-50 dark:bg-white/[0.04] border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 lg:hover:text-slate-900 dark:lg:hover:text-white"
@@ -166,24 +164,24 @@ export function FlashcardDeckToolbar({
             ) : (
               <VolumeX className="w-3.5 h-3.5 shrink-0" />
             )}
-            <span className="hidden sm:inline">Auto Audio</span>
+            <span className="truncate">Auto Audio</span>
           </button>
 
           <button
             type="button"
             onClick={onShuffle}
             disabled={!hasCards}
-            className="h-9 inline-flex items-center gap-1.5 px-3 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-600 dark:text-slate-300 lg:hover:bg-slate-100 dark:lg:hover:bg-white/[0.08] transition-colors disabled:opacity-40 cursor-pointer"
+            className="h-9 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-600 dark:text-slate-300 lg:hover:bg-slate-100 dark:lg:hover:bg-white/[0.08] transition-colors disabled:opacity-40 cursor-pointer"
             title="Shuffle deck"
           >
             <Shuffle className="w-3.5 h-3.5 shrink-0" />
-            <span className="hidden sm:inline">Shuffle</span>
+            <span>Shuffle</span>
           </button>
 
           <button
             type="button"
             onClick={onRefresh}
-            className="h-9 inline-flex items-center gap-1.5 px-3 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-600 dark:text-slate-300 lg:hover:text-indigo-600 dark:lg:hover:text-indigo-400 transition-colors cursor-pointer"
+            className="h-9 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-600 dark:text-slate-300 lg:hover:text-indigo-600 dark:lg:hover:text-indigo-400 transition-colors cursor-pointer"
             title="Refresh deck"
           >
             <RefreshCw
