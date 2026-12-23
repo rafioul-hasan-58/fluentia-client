@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
+import { Loader } from "@/components/ui/loader";
 import { useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
 
@@ -30,28 +30,7 @@ export function AdminGuard({ children }: AdminGuardProps) {
 
   // Loading screen
   if (isLoading || !hasChecked) {
-    return (
-      <div className="min-h-screen bg-paper flex flex-col items-center justify-center p-4 text-ink">
-        <div className="relative mb-6">
-          <div className="w-16 h-16 rounded-2xl bg-primary/10 dark:bg-purple-600/20 border border-primary/30 flex items-center justify-center animate-pulse">
-            <Image
-              src="/logo.png"
-              alt="Fluentia Admin"
-              width={40}
-              height={40}
-              className="object-contain"
-              priority
-            />
-          </div>
-          <div className="absolute -inset-2 bg-primary/20 dark:bg-purple-500/20 rounded-2xl blur-lg -z-10 animate-pulse" />
-        </div>
-        <div className="flex items-center gap-2.5 text-sm font-semibold text-ink">
-          <span className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-          <span>Authenticating Admin Workspace...</span>
-        </div>
-        <p className="text-xs text-ink-soft mt-1">Verifying administrative security tokens</p>
-      </div>
-    );
+    return <Loader variant="fullScreen" size="lg" text="Opening the admin workspace..." />;
   }
 
   // If user is authenticated but role is NOT ADMIN

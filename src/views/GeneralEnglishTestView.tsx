@@ -24,6 +24,7 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import { GoogleAuthButton } from "@/components/auth";
 import { Loader } from "@/components/ui/loader";
+import { StudyBird } from "@/components/ui/StudyBird";
 import { GridBackground } from "@/components/landing/GridBackground";
 import { CurvedUnderline } from "@/components/ui/curved-underline";
 import {
@@ -533,14 +534,7 @@ export function GeneralEnglishTestView() {
 
   // Loading State for Initial Questions Fetch
   if (loading) {
-    return (
-      <div className="min-h-[80vh] flex flex-col items-center justify-center p-6 text-center space-y-4">
-        <Loader size="lg" text="Loading diagnostic placement test questions..." />
-        <p className="text-xs text-ink-soft max-w-sm">
-          Preparing grammar, vocabulary, and reading comprehension test items...
-        </p>
-      </div>
-    );
+    return <Loader variant="fullScreen" size="lg" text="Preparing your English level test..." />;
   }
 
   // Evaluating Overlay State
@@ -548,10 +542,8 @@ export function GeneralEnglishTestView() {
     return (
       <div className="relative min-h-[85vh] flex flex-col items-center justify-center p-6 text-center space-y-6 bg-paper dark:bg-[#070510] text-ink dark:text-white">
         <GridBackground squareSize={64} showDots={true} />
-        <div className="relative z-10 max-w-md w-full p-8 rounded-3xl bg-white dark:bg-[#1c153e] border border-slate-200 dark:border-purple-400/30 shadow-2xl space-y-6 animate-pulse">
-          <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-purple-600 to-fuchsia-600 flex items-center justify-center mx-auto shadow-lg shadow-purple-500/30">
-            <Sparkles className="w-8 h-8 text-white animate-spin" />
-          </div>
+        <div className="relative z-10 max-w-md w-full p-8 rounded-3xl bg-white dark:bg-[#1c153e] border border-slate-200 dark:border-purple-400/30 shadow-2xl space-y-6">
+          <StudyBird flying className="mx-auto w-36" />
 
           <div className="space-y-2">
             <h2 className="text-xl sm:text-2xl font-bold font-brand text-ink dark:text-white">
@@ -565,7 +557,7 @@ export function GeneralEnglishTestView() {
           {/* Evaluating Steps Indicator */}
           <div className="space-y-2.5 text-left text-xs">
             <div className="p-2.5 rounded-xl bg-purple-500/10 dark:bg-purple-950/60 border border-purple-500/20 dark:border-purple-400/35 flex items-center gap-2.5 text-primary dark:text-purple-300 font-semibold">
-              <span className="animate-ping w-2 h-2 rounded-full bg-primary" />
+              <span className="motion-safe:animate-ping w-2 h-2 rounded-full bg-primary" />
               <span>Analyzing Grammatical, Lexical & Reading Accuracy</span>
             </div>
             <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-[#251d52] border border-slate-200 dark:border-purple-400/25 flex items-center gap-2.5 text-ink-soft dark:text-slate-200">

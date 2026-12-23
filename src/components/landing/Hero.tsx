@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { PracticeDemo } from "./PracticeDemo";
-import { StudyBird } from "./StudyBird";
+import { StudyBird } from "@/components/ui/StudyBird";
 import styles from "./Landing.module.css";
 
 export function Hero() {
@@ -35,7 +35,7 @@ export function Hero() {
         </div>
       </div>
       <div id="demo" className={`${styles.worksheet} mx-auto lg:mr-3 lg:mt-7`}>
-        <StudyBird />
+        <StudyBird className="pointer-events-none absolute bottom-[calc(100%-6px)] right-1 z-10 w-[6.5rem] sm:right-6 sm:w-[9rem]" />
         <PracticeDemo />
       </div>
     </section>

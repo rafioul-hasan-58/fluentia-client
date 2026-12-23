@@ -27,7 +27,7 @@
   outline-offset: 4px;
 }
 
-.site :is(section, [id="demo"]) {
+.site section {
   scroll-margin-top: 5rem;
 }
 
@@ -84,6 +84,7 @@
 .worksheet {
   position: relative;
   isolation: isolate;
+  scroll-margin-top: 12rem;
   width: 100%;
   max-width: 32rem;
 }
@@ -109,6 +110,10 @@
 }
 
 @media (max-width: 480px) {
+  .worksheet {
+    scroll-margin-top: 9rem;
+  }
+
   .worksheet::before {
     transform: translate(0.5%, 1%) rotate(2deg);
   }

@@ -161,47 +161,24 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .glow-orb,
-  .animate-logo-breathe,
-  .fluentia-loader-bar {
+  .glow-orb {
     animation: none !important;
   }
 }
 
 /* Fluentia Horizontal Progress Bar Animation */
 @keyframes fluentiaSlide {
-  0% {
-    left: -40%;
-    width: 35%;
-  }
-  50% {
-    left: 25%;
-    width: 50%;
-  }
-  100% {
-    left: 100%;
-    width: 35%;
-  }
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
 }
 
 .fluentia-loader-bar {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  height: 100%;
-  will-change: left, width;
-  animation: fluentiaSlide 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  width: 35%;
 }
 
-/* Subtle Breathing Animation for Logo */
-@keyframes logoBreathe {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.95;
-  }
-  50% {
-    transform: scale(1.04);
-    opacity: 1;
+@media (prefers-reduced-motion: no-preference) {
+  .fluentia-loader-bar {
+    animation: fluentiaSlide 1.4s ease-in-out infinite;
   }
 }
 
@@ -379,8 +356,3 @@ body {
 .flashcard-face-back {
   transform: rotateY(180deg);
 }
-
-
-
-
-

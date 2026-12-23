@@ -12,6 +12,8 @@ const areas = [
     icon: SpellCheck,
     text: "ব্যাকরণের নিয়ম দেখুন আর উদাহরণগুলো শুনে নিজে বলার চেষ্টা করুন।",
     image: "grammar",
+    width: 1312,
+    height: 720,
     alt: "A Past Simple lesson explaining why we say I saw him yesterday.",
     href: "/dashboard/user/chat",
   },
@@ -20,6 +22,8 @@ const areas = [
     icon: BookOpen,
     text: "বাংলা অর্থ আর উচ্চারণসহ নতুন শব্দ সংরক্ষণ করুন। ফ্ল্যাশকার্ডে আবার ঝালিয়ে নিন।",
     image: "vocabulary",
+    width: 1312,
+    height: 824,
     alt: "The word curious with pronunciation, Bangla meaning and English definition.",
     href: "/dashboard/user/vocabulary",
   },
@@ -28,6 +32,8 @@ const areas = [
     icon: NotebookPen,
     text: "ইমেইল থেকে IELTS প্রবন্ধ পর্যন্ত, বিষয় বেছে নিয়ে নিজের ভাষায় ইংরেজিতে লিখুন।",
     image: "writing",
+    width: 1216,
+    height: 680,
     alt: "Writing prompts for IELTS Task 2, professional email, opinion essays and journaling.",
     href: "/dashboard/user/practice/writing",
   },
@@ -69,9 +75,15 @@ export function Features() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Enlarge ${area.name} preview in a new tab`}
-              className={`relative aspect-[1.6] cursor-zoom-in ${dark ? "hidden dark:block" : "block dark:hidden"}`}
+              className={`aspect-[1.6] cursor-zoom-in items-center ${dark ? "hidden dark:flex" : "flex dark:hidden"}`}
             >
-              <Image src={src} alt={area.alt} fill sizes="(min-width: 1024px) 620px, 90vw" className="rounded-2xl object-contain" />
+              <Image
+                src={src}
+                alt={area.alt}
+                width={area.width}
+                height={area.height}
+                className="w-full rounded-2xl"
+              />
             </a>
           );
         })}

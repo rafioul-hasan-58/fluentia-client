@@ -1,4 +1,5 @@
 import { Brand } from "./Brand";
+import { SectionLinks } from "./SectionLinks";
 import styles from "./Landing.module.css";
 
 export function Footer() {
@@ -7,9 +8,7 @@ export function Footer() {
       <div className={`${styles.wrap} flex flex-col items-center justify-between gap-6 py-9 text-sm lg:flex-row`}>
         <Brand />
         <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-ink-soft">
-          <a href="/#how-it-works" className={styles.link}>How it works</a>
-          <a href="/#features" className={styles.link}>Practice</a>
-          <a href="/#faq" className={styles.link}>FAQ</a>
+          <SectionLinks />
           <a href="mailto:rafioulhasan2@gmail.com" className={styles.link}>Contact</a>
         </nav>
         <p className="text-xs text-ink-soft">

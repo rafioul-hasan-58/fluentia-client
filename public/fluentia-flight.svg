@@ -1,0 +1,145 @@
+<!-- Standalone export of src/components/ui/StudyBird.tsx and StudyBird.module.css -->
+<svg width="490" height="356" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fluentia bird flying with a pencil" viewBox="-25 -25 245 178" fill="none" stroke="#282047" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<ellipse class="shadow" cx="85" cy="144" rx="49" ry="5" stroke="none" fill="#9270ef" opacity=".2">
+</ellipse>
+<g class="streaks" stroke="#a38aec" stroke-width="4">
+<path d="M174 66h28">
+</path>
+<path d="M184 81h26">
+</path>
+<path d="M164 99h18">
+</path>
+</g>
+<g class="flight">
+<path class="tail" fill="#6241cd" d="M99 77q38 9 66-10-7 17-27 24 17 5 30 2-21 21-66 5Z">
+</path>
+<g transform="translate(43 66) scale(-.73 .85)">
+<g class="wing">
+<path fill="#956dff" d="M0 0Q3-15 27-20 50-25 72-45 75-31 58-18 61-15 69-17 65-5 47-2L55 2Q34 16 0 7Z">
+</path>
+<path fill="#c0a9ff" stroke="none" d="M10-5Q15-14 30-17q19-4 38-21Q52-16 34-12Z">
+</path>
+<path d="M58-18q-8 7-20 9M47-2 35 0" stroke="#6239cb">
+</path>
+</g>
+</g>
+<path fill="#8962f7" d="M35 65C29 40 44 21 73 20Q67 14 68 4q14 3 19 15 6-11 19-11l-9 14c22 6 29 20 30 46 0 11 5 19 12 24-12 16-33 21-56 21-38 0-58-18-48-48Z">
+</path>
+<path fill="#6239cb" stroke="none" d="M114 35c19 20 4 41 23 57q-15 19-53 19Z">
+</path>
+<path fill="#fffaf0" stroke="none" d="M38 67C29 43 56 28 70 46c12-18 36-13 40 4 4 15-8 18-3 31q4 14 17 19c-29 20-107 16-86-33Z">
+</path>
+<path d="m101 56 17-5m-53 4q4-4 9 0">
+</path>
+<circle cx="48" cy="54" r="17" fill="#fff">
+</circle>
+<circle cx="91" cy="54" r="17" fill="#fff">
+</circle>
+<g fill="#292046" stroke="none">
+<g class="eyes">
+<ellipse cx="45" cy="57" rx="4.1" ry="6">
+</ellipse>
+<ellipse cx="87" cy="57" rx="4.1" ry="6">
+</ellipse>
+<circle cx="46" cy="54" r="1.5" fill="white">
+</circle>
+<circle cx="88" cy="54" r="1.5" fill="white">
+</circle>
+</g>
+<ellipse cx="47" cy="76" rx="6.5" ry="3" fill="#ffb5ad">
+</ellipse>
+<ellipse cx="93" cy="76" rx="6.5" ry="3" fill="#ffb5ad">
+</ellipse>
+</g>
+<path fill="#ffba3e" d="M59 70q8-12 18-2l-9 8Z" stroke-width="2">
+</path>
+<g transform="rotate(-37 53 92)">
+<path fill="#ffc448" d="M17 85h72v14H17l-16-7Z">
+</path>
+<path stroke="#e4932f" d="M22 94h47">
+</path>
+<path fill="#ff9fa3" d="M81 85h9q5 0 5 5v4q0 5-5 5h-9Z">
+</path>
+<path fill="#fff2d3" d="m1 92 16-7 2 7-2 7Z">
+</path>
+<path fill="#282047" d="m2 92 5-2v4Z">
+</path>
+<path fill="#ece9ff" d="M74 85h7v14h-7Z">
+</path>
+</g>
+<path fill="#956dff" d="M106 72c-7 12-16 15-32 16q-4 10 7 13 17 6 29-8">
+</path>
+<path stroke="#643bcb" d="M100 93q-9 5-17 3">
+</path>
+<g transform="translate(111 71)">
+<g class="wing">
+<path fill="#956dff" d="M0 0Q3-15 27-20 50-25 72-45 75-31 58-18 61-15 69-17 65-5 47-2L55 2Q34 16 0 7Z">
+</path>
+<path fill="#c0a9ff" stroke="none" d="M10-5Q15-14 30-17q19-4 38-21Q52-16 34-12Z">
+</path>
+<path d="M58-18q-8 7-20 9M47-2 35 0" stroke="#6239cb">
+</path>
+</g>
+</g>
+</g>
+<style>.flight, .tail, .eyes, .wing, .shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.wing {
+  transform-origin: left 82%;
+}
+
+.tail {
+  transform-origin: left center;
+}
+
+.streaks {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flight { animation: hover 1.8s ease-in-out infinite; }
+  .wing { animation: flap 450ms ease-in-out infinite; }
+  .tail { animation: steer 900ms ease-in-out -150ms infinite; }
+  .eyes { animation: blink 3.6s ease-in-out infinite; }
+  .shadow { animation: shadow 1.8s ease-in-out infinite; }
+  .streaks path { animation: trail 900ms ease-out infinite; }
+  .streaks { opacity: 1; }
+  .streaks path:nth-child(2) { animation-delay: -600ms; }
+  .streaks path:nth-child(3) { animation-delay: -300ms; }
+}
+
+@keyframes hover {
+  0%, 100% { transform: translate(4px, 8px) rotate(-3deg); }
+  50% { transform: translate(-4px, -8px) rotate(3deg); }
+}
+
+@keyframes flap {
+  0%, 100% { transform: rotate(-28deg); }
+  48% { transform: rotate(56deg); }
+}
+
+@keyframes steer {
+  0%, 100% { transform: rotate(7deg); }
+  50% { transform: rotate(-8deg); }
+}
+
+@keyframes blink {
+  0%, 43%, 47%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(.12); }
+}
+
+@keyframes shadow {
+  0%, 100% { transform: scaleX(1); opacity: .25; }
+  50% { transform: scaleX(.65); opacity: .1; }
+}
+
+@keyframes trail {
+  from { transform: translateX(-25px); opacity: 0; }
+  35% { opacity: .8; }
+  to { transform: translateX(7px); opacity: 0; }
+}
+</style>
+</svg>
