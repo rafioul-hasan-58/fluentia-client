@@ -1,11 +1,8 @@
 export * from "./Navbar";
 export * from "./Hero";
-export * from "./HeroProductPreview";
-export * from "./StarfieldCanvas";
-export * from "./GridBackground";
-export * from "./ChatDemo";
+export * from "./HowItWorks";
 export * from "./Features";
+export * from "./Faq";
 export * from "./CallToAction";
 export * from "./Footer";
-
-
+export * from "./GridBackground";

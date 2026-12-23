@@ -1,84 +1,94 @@
 "use client";
 
-import React from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { ThemeToggle, UserProfileDropdown } from "@/components/shared";
 import { useAuth } from "@/context/AuthContext";
+import { Brand } from "./Brand";
+import styles from "./Landing.module.css";
+
+const links = [
+  { href: "/#demo", label: "Try a question" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#features", label: "Practice" },
+  { href: "/#faq", label: "FAQ" },
+];
 
 export function Navbar() {
   const { user, isAuthenticated } = useAuth();
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const signedIn = isAuthenticated && !!user;
+  const dashboard = user?.role?.toUpperCase() === "ADMIN" ? "/dashboard/admin" : "/dashboard/user";
+
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: PointerEvent) {
+      if (!header.current?.contains(event.target as Node)) setOpen(false);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [open]);
+
+  const action = (signedIn || pathname !== "/level-test") && (
+    <Link href={signedIn ? dashboard : "/level-test"} className={`${styles.primary} ${styles.compact}`}>
+      {signedIn ? "Dashboard" : "Get started"}
+      <ArrowRight size={16} aria-hidden />
+    </Link>
+  );
 
   return (
-    <header className="sticky top-0 z-40 bg-paper/90 dark:bg-[#070510]/90 backdrop-blur-md border-b border-slate-200 dark:border-white/10 transition-colors duration-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-        {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 sm:gap-3.5 group">
-          <div className="relative w-10 h-10 sm:w-12 sm:h-12 group-hover:scale-105 transition-transform duration-200">
-            <Image
-              src="/logo.png"
-              alt="Fluentia Logo"
-              width={48}
-              height={48}
-              className="object-contain w-full h-full"
-              priority
-            />
-          </div>
-          <span className="font-brand text-xl sm:text-2xl font-bold tracking-tight text-ink dark:text-white">
-            Fluentia
-          </span>
-        </Link>
-
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-7 lg:gap-8 text-sm font-semibold font-nav text-ink-soft dark:text-slate-300">
-          <a
-            href="#how-it-works"
-            className="hover:text-primary dark:hover:text-purple-300 transition-colors"
-          >
-            How It Works
-          </a>
-          <a
-            href="#demo"
-            className="hover:text-primary dark:hover:text-purple-300 transition-colors"
-          >
-            Interactive Demo
-          </a>
-          <a
-            href="#cta"
-            className="hover:text-primary dark:hover:text-purple-300 transition-colors"
-          >
-            Get Started
-          </a>
-          <Link
-            href="/dashboard/user"
-            className="hover:text-primary dark:hover:text-purple-300 transition-colors"
-          >
-            Dashboard
-          </Link>
+    <header
+      ref={header}
+      className={`${styles.site} sticky top-0 z-40 border-b border-border text-sm font-medium`}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+      onClick={(event) => {
+        if ((event.target as Element).closest("a")) setOpen(false);
+      }}
+    >
+      <div className={`${styles.wrap} flex h-16 items-center justify-between gap-4 lg:h-20`}>
+        <Brand />
+        <nav aria-label="Main navigation" className="hidden gap-5 text-ink-soft lg:flex xl:gap-9">
+          {links.map(({ href, label }) => <a key={href} href={href} className={styles.link}>{label}</a>)}
         </nav>
-
-        {/* Action Controls */}
-        <div className="flex items-center gap-2.5 sm:gap-3">
-          <ThemeToggle />
-
-          {/* If Authenticated: Show User Profile Avatar Dropdown */}
-          {isAuthenticated && user ? (
-            <UserProfileDropdown />
-          ) : (
-            /* If Unauthenticated: Show Login button */
-            <div className="flex items-center gap-2 font-nav">
-              <Link
-                href="/login"
-                className="inline-flex items-center justify-center px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-purple-600 via-primary to-fuchsia-600 hover:from-purple-500 hover:via-primary-dark hover:to-fuchsia-500 text-white text-xs sm:text-sm font-bold transition-all duration-200 shadow-md shadow-purple-500/25 hover:shadow-lg hover:shadow-purple-500/40 hover:scale-[1.02] active:scale-95"
-              >
-                Log In
-              </Link>
-            </div>
-          )}
+        <div className="flex items-center gap-2 sm:gap-3 xl:gap-5">
+          <ThemeToggle defaultTheme="light" className="grid size-10 place-items-center rounded-full text-ink-soft hover:bg-[var(--tint)]" />
+          {signedIn ? <UserProfileDropdown /> : <Link href="/login" className={styles.link}>Log in</Link>}
+          {action && <div className="hidden lg:block">{action}</div>}
+          <button
+            ref={toggle}
+            type="button"
+            className="grid size-10 place-items-center lg:hidden"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+          >
+            {open ? <X size={23} /> : <Menu size={23} />}
+          </button>
         </div>
       </div>
+      <nav
+        id="mobile-nav"
+        aria-label="Mobile navigation"
+        hidden={!open}
+        className="absolute inset-x-0 top-full border-b border-border bg-paper px-[5%] pb-5 shadow-sm lg:hidden"
+      >
+        {links.map(({ href, label }) => <a key={href} href={href} className="block border-t border-border py-4">{label}</a>)}
+        {action}
+      </nav>
     </header>
   );
 }
-
-export default Navbar;

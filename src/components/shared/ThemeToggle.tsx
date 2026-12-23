@@ -2,21 +2,25 @@
 
 import React, { useEffect, useState } from "react";
 
-export function ThemeToggle() {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+type Theme = "dark" | "light";
+
+export function ThemeToggle({
+  defaultTheme = "dark",
+  className,
+}: {
+  defaultTheme?: Theme;
+  className?: string;
+}) {
+  const [theme, setTheme] = useState<Theme>(defaultTheme);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
-    const savedTheme = localStorage.getItem("fluentia-theme") as "dark" | "light" | null;
-    if (savedTheme === "light") {
-      setTheme("light");
-      document.documentElement.classList.remove("dark");
-    } else {
-      setTheme("dark");
-      document.documentElement.classList.add("dark");
-    }
-  }, []);
+    const savedTheme = localStorage.getItem("fluentia-theme");
+    const current = savedTheme === "light" || savedTheme === "dark" ? savedTheme : defaultTheme;
+    setTheme(current);
+    document.documentElement.classList.toggle("dark", current === "dark");
+  }, [defaultTheme]);
 
   const toggleTheme = () => {
     const nextTheme = theme === "dark" ? "light" : "dark";
@@ -32,14 +36,14 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/10" />
+      <div className={className ?? "w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/10"} />
     );
   }
 
   return (
     <button
       onClick={toggleTheme}
-      className="relative p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 border border-slate-200 dark:border-white/10 text-slate-800 dark:text-white transition-all duration-200 hover:scale-105 active:scale-95 flex items-center justify-center shadow-sm"
+      className={className ?? "relative p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 border border-slate-200 dark:border-white/10 text-slate-800 dark:text-white transition-all duration-200 hover:scale-105 active:scale-95 flex items-center justify-center shadow-sm"}
       aria-label="Toggle light and dark mode"
       title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
     >
